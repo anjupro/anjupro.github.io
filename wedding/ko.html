@@ -100,7 +100,7 @@
             padding: 8px 10px 8px 24px;
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
             box-shadow: 0 10px 30px rgba(27, 30, 27, 0.08);
             transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
             opacity: 0;
@@ -124,7 +124,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 20px;
         }
 
         .nav-links a {
@@ -183,7 +183,6 @@
             box-shadow: var(--shadow-elevated);
         }
 
-        /* Fixed filename: couple.jpeg */
         .hero-bg {
             position: absolute;
             inset: 0;
@@ -872,6 +871,11 @@
             background: #FFFFFF;
         }
 
+        .text-input:disabled {
+            opacity: 0.65;
+            background: var(--bg-surface);
+        }
+
         .add-guest-btn {
             background: none;
             border: none;
@@ -995,6 +999,153 @@
             font-weight: 500;
             text-decoration: none;
             border-bottom: 1px solid var(--terracotta);
+        }
+
+        /* Photo Upload Section */
+        .photo-upload-card {
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .photo-upload-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .photo-upload-header h2 {
+            font-size: clamp(2.1rem, 4.5vw, 2.8rem);
+            margin-bottom: 10px;
+        }
+
+        .photo-upload-header p {
+            color: var(--ink-secondary);
+            font-size: 1rem;
+        }
+
+        .field-subhint {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            margin-top: -6px;
+            margin-bottom: 10px;
+        }
+
+        .upload-btn-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: block;
+            width: 100%;
+            border-radius: var(--radius-md);
+        }
+
+        .upload-trigger-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+            padding: 20px 24px;
+            background-color: var(--pine-deep);
+            color: #FFFFFF;
+            border: 1px solid var(--pine-deep);
+            border-radius: var(--radius-md);
+            font-family: var(--font-serif-kr);
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 24px rgba(36, 51, 44, 0.16);
+        }
+
+        .upload-btn-wrapper:hover .upload-trigger-btn {
+            background-color: var(--terracotta);
+            border-color: var(--terracotta);
+            transform: translateY(-2px);
+        }
+
+        .upload-trigger-btn svg {
+            color: #F3D9C6;
+            flex-shrink: 0;
+        }
+
+        .upload-btn-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .screen-wake-tip {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        #loading-ui {
+            display: none;
+            margin-top: 20px;
+            padding: 24px 20px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .spinner {
+            border: 3px solid var(--terracotta-soft);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border-left-color: var(--terracotta);
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 12px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #status-text {
+            color: var(--ink-primary);
+            font-weight: 600;
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+
+        #progress-text {
+            color: var(--ink-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-surface);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--terracotta);
+            border-radius: var(--radius-pill);
+            transition: width 0.3s ease;
         }
 
         /* Footer */
@@ -1174,7 +1325,8 @@
             .editorial-card,
             .directions-card,
             .gifts-panel,
-            .rsvp-panel {
+            .rsvp-panel,
+            .photo-upload-card {
                 padding: 32px 24px;
             }
 
@@ -1211,6 +1363,7 @@
             <a href="#venue">예식장 안내</a>
             <a href="#schedule">예식 식순 · 오시는 길</a>
             <a href="#gifts">마음 전하실 곳</a>
+            <a href="#share-photos">사진 공유하기</a>
             <a href="#rsvp-section" class="nav-rsvp-pill">참석 여부 전달</a>
         </div>
     </nav>
@@ -1665,6 +1818,49 @@
             </div>
         </section>
 
+        <!-- Share Photos Section (사진 공유하기) -->
+        <section class="section-block reveal" id="share-photos">
+            <div class="photo-upload-card">
+                <div class="photo-upload-header">
+                    <span class="eyebrow">Wedding Album</span>
+                    <h2>사진 공유하기</h2>
+                    <p>예식의 소중한 순간들을 웨딩 앨범에 바로 업로드해 주세요.</p>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="uploader-name">성함</label>
+                    <span class="field-subhint">사진을 보내주신 분을 확인하기 위함입니다</span>
+                    <input type="text" id="uploader-name" class="text-input" placeholder="예: 홍길동" required />
+                </div>
+
+                <!-- Upload Interface -->
+                <div id="upload-interface" class="upload-btn-wrapper">
+                    <button type="button" class="upload-trigger-btn" id="select-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        <span>사진 선택하기</span>
+                    </button>
+                    <input type="file" id="file-input" accept="image/*" multiple />
+                </div>
+
+                <div class="screen-wake-tip">
+                    <em>업로드 중에는 화면이 꺼지지 않도록 해 주세요.</em>
+                </div>
+
+                <!-- Loading Interface -->
+                <div id="loading-ui">
+                    <div class="spinner"></div>
+                    <div id="status-text">원본 파일 업로드 중...</div>
+                    <div id="progress-text">사진을 준비하고 있습니다</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="site-footer">
@@ -1831,7 +2027,85 @@
             }
         });
 
-        // 7. Image Lightbox Logic (Ready when Our Journey is uncommented)
+        // 7. Cloud Run Signed URL Photo Upload Logic
+        const CLOUD_RUN_URL = 'https://generate-upload-url-240038891443.asia-northeast3.run.app';
+
+        const fileInput = document.getElementById('file-input');
+        const nameInput = document.getElementById('uploader-name');
+        const uploadInterface = document.getElementById('upload-interface');
+        const loadingUi = document.getElementById('loading-ui');
+        const statusText = document.getElementById('status-text');
+        const progressText = document.getElementById('progress-text');
+        const progressFill = document.getElementById('progress-fill');
+
+        fileInput.addEventListener('change', async (e) => {
+            const uploaderName = nameInput.value.trim();
+            if (!uploaderName) {
+                alert('사진을 선택하시기 전에 성함을 입력해 주세요!');
+                fileInput.value = '';
+                nameInput.focus();
+                return;
+            }
+
+            const files = e.target.files;
+            if (files.length === 0) return;
+
+            uploadInterface.style.display = 'none';
+            nameInput.disabled = true;
+            loadingUi.style.display = 'block';
+            statusText.innerText = "원본 파일 업로드 중...";
+            progressText.innerText = `${files.length}장의 사진을 준비하고 있습니다...`;
+            progressFill.style.width = '0%';
+
+            let successCount = 0;
+
+            const uploadPromises = Array.from(files).map(async (file) => {
+                try {
+                    const response = await fetch(CLOUD_RUN_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            filename: file.name,
+                            uploaderName: uploaderName
+                        })
+                    });
+
+                    if (!response.ok) throw new Error('Failed to get upload URL');
+                    const { url } = await response.json();
+
+                    const uploadResponse = await fetch(url, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/octet-stream' },
+                        body: file
+                    });
+
+                    if (!uploadResponse.ok) throw new Error('Failed to upload file');
+
+                    successCount++;
+                    progressText.innerText = `총 ${files.length}장 중 ${successCount}장 업로드 완료...`;
+                    progressFill.style.width = `${Math.round((successCount / files.length) * 100)}%`;
+                } catch (error) {
+                    console.error("Upload failed for", file.name, error);
+                }
+            });
+
+            await Promise.all(uploadPromises);
+
+            loadingUi.style.display = 'none';
+            uploadInterface.style.display = 'block';
+            nameInput.disabled = false;
+            progressFill.style.width = '0%';
+
+            if (successCount === files.length) {
+                alert('감사합니다! 모든 사진이 웨딩 앨범에 성공적으로 추가되었습니다.');
+            } else {
+                alert(`총 ${files.length}장 중 ${successCount}장이 업로드되었습니다. 실패한 사진이 있다면 다시 시도해 주세요.`);
+            }
+
+            fileInput.value = '';
+        });
+
+        // 8. Image Lightbox Logic (Ready when Our Journey is uncommented)
         const lightboxModal = document.getElementById('lightbox-modal');
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxCaption = document.getElementById('lightbox-caption');
