@@ -4,469 +4,1300 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
-    <title>Bomin & Juuso - Wedding</title>
+    <title>Bomin & Juuso — 1st of May, 2027 · Seoul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
-
         :root {
-            /* Elegant Dark Olive Palette */
-            --bg-color: #384030; 
-            --alt-bg: #434B3A; 
-            --inset-bg: #303729; 
-            --text-main: #F4F1EA; 
-            --text-muted: #C0C3B7; 
-            --accent: #D4AF37; 
-            --divider: rgba(212, 175, 55, 0.15); 
+            /* Architectural Hanok & Bukhansan Palette */
+            --bg-paper: #F7F4EE;          /* Warm Hanji Mulberry Paper */
+            --bg-surface: #EFECE4;        /* Subtle Stone Cream */
+            --bg-card: #FFFFFF;           /* Crisp Gallery White */
+            --ink-primary: #1B1E1B;       /* Deep Sumi Ink */
+            --ink-secondary: #545952;     /* Weathered Granite */
+            --ink-muted: #848981;         /* Soft Mist */
+            --pine-deep: #24332C;         /* Bukhansan Pine */
+            --pine-light: #354A40;
+            --terracotta: #B85D3B;        /* Korean Clay / Persimmon Accent */
+            --terracotta-soft: rgba(184, 93, 59, 0.1);
+            --border-hairline: rgba(27, 30, 27, 0.12);
+            --border-strong: rgba(27, 30, 27, 0.25);
+            --shadow-soft: 0 20px 50px rgba(27, 30, 27, 0.06);
+            --shadow-elevated: 0 24px 60px rgba(27, 30, 27, 0.12);
+            
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         html {
             scroll-behavior: smooth;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            line-height: 1.7;
+            overflow-x: hidden;
+            line-height: 1.75;
+            position: relative;
         }
 
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
+        /* Subtle Organic Hanji Paper Grain Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.028;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Typography */
+        h1, h2, h3, .serif {
+            font-family: var(--font-serif);
             font-weight: 400;
-            margin: 0;
+            line-height: 1.15;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 24px;
+        .eyebrow {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            display: inline-block;
+            margin-bottom: 14px;
         }
 
-        /* Floating Card Design for Content Sections */
-        .container section {
-            background-color: var(--alt-bg);
-            border-radius: 12px;
-            padding: 56px 48px;
-            margin-bottom: 32px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        /* Glassmorphic Floating Navigation */
+        .top-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            z-index: 100;
+            background: rgba(247, 244, 238, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-pill);
+            padding: 8px 10px 8px 24px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            box-shadow: 0 10px 30px rgba(27, 30, 27, 0.08);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
             opacity: 0;
-            animation: fadeInUp 0.8s ease-out forwards;
+            max-width: calc(100vw - 32px);
         }
 
-        .container section:first-of-type { margin-top: 20px; }
-        .container section:last-of-type { margin-bottom: 100px; }
-        
-        .container section:nth-child(1) { animation-delay: 0.1s; }
-        .container section:nth-child(2) { animation-delay: 0.2s; }
-        .container section:nth-child(3) { animation-delay: 0.3s; }
-        .container section:nth-child(4) { animation-delay: 0.4s; }
-        .container section:nth-child(5) { animation-delay: 0.5s; }
-        .container section:nth-child(6) { animation-delay: 0.6s; }
-        .container section:nth-child(7) { animation-delay: 0.7s; }
-        .container section:nth-child(8) { animation-delay: 0.8s; }
-        .container section:nth-child(9) { animation-delay: 0.9s; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .top-nav.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
         }
 
-        /* Boxed Hero Section Wrapper */
-        .hero-wrapper {
-            height: 100vh;
-            padding: 24px; 
-            box-sizing: border-box;
-            width: 100%;
-            max-width: 1200px; 
-            margin: 0 auto;
+        .nav-monogram {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            text-decoration: none;
+            white-space: nowrap;
         }
 
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink-primary);
+        }
+
+        .nav-rsvp-pill {
+            background-color: var(--pine-deep);
+            color: #F7F4EE !important;
+            padding: 9px 20px;
+            border-radius: var(--radius-pill);
+            font-weight: 500 !important;
+            letter-spacing: 0.04em;
+            transition: background-color 0.25s ease, transform 0.25s ease !important;
+        }
+
+        .nav-rsvp-pill:hover {
+            background-color: var(--terracotta);
+            transform: translateY(-1px);
+        }
+
+        /* Editorial Hero Section */
         .hero {
+            min-height: 100svh;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100%; 
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-frame {
+            position: relative;
             width: 100%;
-            border-radius: 12px;
-            text-align: center;
-            padding: 0 24px;
-            position: relative;
-            box-sizing: border-box;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('couple.jpeg');
-            background-size: cover;
-            background-position: center; 
-            box-shadow: 0 10px 40px rgba(0,0,0,0.25); 
+            height: calc(100svh - 48px);
+            min-height: 600px;
+            border-radius: var(--radius-lg);
             overflow: hidden;
-        }
-
-        .hero h1 {
-            font-size: 4.8rem; 
-            letter-spacing: -0.02em;
-            margin-bottom: 16px;
-            color: #FFFFFF; 
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3); 
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: #FFFFFF;
-            margin-bottom: 8px;
-            letter-spacing: 0.05em;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-
-        /* Glowing Scroll Arrow */
-        .scroll-arrow {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            margin-left: -22px; 
-            color: #FFFFFF;
-            text-decoration: none;
-            animation: scrollPulse 2.5s infinite;
-            transition: opacity 0.3s ease;
-        }
-
-        .scroll-arrow:hover { opacity: 0.7; }
-
-        @keyframes scrollPulse {
-            0% { transform: translateY(0); opacity: 0.6; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3)); }
-            50% { transform: translateY(12px); opacity: 1; filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95)); }
-            100% { transform: translateY(0); opacity: 0.6; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3)); }
-        }
-
-        /* Floating RSVP Button */
-        .floating-rsvp {
-            position: fixed;
-            bottom: 32px;
-            right: 32px;
-            background-color: var(--inset-bg);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            padding: 12px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            z-index: 50;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(20px);
-            transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease, background-color 0.3s ease;
-        }
-
-        .floating-rsvp.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-            animation: rsvpButtonGlow 1.8s ease-in-out infinite alternate;
-        }
-
-        .floating-rsvp:hover {
-            background-color: #353D2E;
-            transform: translateY(-3px);
-        }
-
-        @keyframes rsvpButtonGlow {
-            0% { box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 10px rgba(212, 175, 55, 0.3); }
-            100% { box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 40px rgba(212, 175, 55, 0.9); }
-        }
-
-        /* Information Blocks Formatting */
-        .info-block h2, .split-section h2 {
-            font-size: 2.4rem;
-            margin-bottom: 24px;
-            color: var(--text-main);
-            position: relative;
-            padding-bottom: 20px;
-        }
-
-        .info-block h2::after, .split-section h2::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--accent);
-        }
-
-        .centered-block { text-align: center; }
-        .centered-block h2::after { left: 50%; margin-left: -20px; }
-
-        .info-block h3 {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-top: 32px;
-        }
-
-        .info-block h3:first-of-type { margin-top: 0; }
-        
-        .info-block p {
-            color: var(--text-muted);
-            margin-bottom: 16px;
-            font-size: 1.05rem;
-        }
-
-        .wedding-date-highlight {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--accent);
-            margin: 24px 0;
-            font-weight: 600;
-        }
-
-        .info-block a {
-            color: var(--text-main);
-            text-decoration: none;
-            border-bottom: 1px solid var(--accent);
-            transition: color 0.3s ease;
-        }
-
-        .info-block a:hover { color: var(--accent); }
-
-        /* Venue Image Block */
-        .split-section {
             display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            color: #FFFFFF;
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(
+                180deg,
+                rgba(20, 24, 21, 0.32) 0%,
+                rgba(20, 24, 21, 0.18) 45%,
+                rgba(20, 24, 21, 0.62) 100%
+            ), url('couple.jpeg');
+            background-size: cover;
+            background-position: center 35%;
+            transform: scale(1.03);
+            animation: slowZoom 18s ease-out forwards;
+            z-index: 0;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1.06); }
+            to { transform: scale(1); }
+        }
+
+        .hero-top-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            padding-bottom: 18px;
+        }
+
+        .hero-center {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin: auto 0;
+            padding: 20px 0;
+        }
+
+        .hero-korean-sub {
+            font-size: 0.95rem;
+            letter-spacing: 0.35em;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: clamp(3.6rem, 9vw, 7.2rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 0.98;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-title .amp {
+            font-style: italic;
+            font-weight: 400;
+            color: #F3D9C6;
+            padding: 0 0.08em;
+        }
+
+        .hero-bottom-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            padding-top: 22px;
+        }
+
+        .hero-meta {
+            display: flex;
             gap: 40px;
         }
 
-        .split-text { flex: 1; }
-        .split-text h2 { font-family: 'Playfair Display', serif; font-weight: 400; margin-top: 0; }
-        .split-text p { color: var(--text-muted); font-size: 1.05rem; margin: 0 0 16px 0; }
-        .split-text p:last-child { margin-bottom: 0; }
-
-        .split-image-side {
-            flex: 0 0 45%; 
-            height: 320px;
-            border-radius: 6px;
-            background-size: cover;
-            background-position: center;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2); 
-            background-image: url('sunwoongak.jpeg');
+        .hero-meta-item span {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 4px;
         }
 
-        /* Horizontal Scroll Timeline Styles */
+        .hero-meta-item strong {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        .hero-scroll-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: var(--radius-pill);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .hero-scroll-cta:hover {
+            background: #FFFFFF;
+            color: var(--ink-primary);
+        }
+
+        /* Main Content Layout */
+        .page-wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-block {
+            padding: 104px 0;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .section-block:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Welcome & Live Countdown */
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .welcome-heading {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            margin-bottom: 24px;
+            color: var(--ink-primary);
+        }
+
+        .welcome-heading em {
+            font-style: italic;
+            color: var(--terracotta);
+        }
+
+        .welcome-lead {
+            font-size: 1.125rem;
+            color: var(--ink-secondary);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .countdown-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 48px;
+            padding: 28px 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+        }
+
+        .countdown-unit {
+            position: relative;
+        }
+
+        .countdown-unit:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: -8px;
+            top: 15%;
+            height: 70%;
+            width: 1px;
+            background: var(--border-hairline);
+        }
+
+        .countdown-num {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 500;
+            color: var(--pine-deep);
+            line-height: 1;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--ink-muted);
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* Asymmetric Editorial Split: The Venue */
+        .venue-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .venue-image-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            aspect-ratio: 4 / 5;
+        }
+
+        .venue-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+
+        .venue-image-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .venue-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(247, 244, 238, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-hairline);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .venue-badge strong {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            display: block;
+            color: var(--ink-primary);
+        }
+
+        .venue-badge span {
+            font-size: 0.8rem;
+            color: var(--ink-secondary);
+        }
+
+        .venue-copy h2 {
+            font-size: clamp(2.3rem, 4vw, 3.2rem);
+            margin-bottom: 24px;
+        }
+
+        .venue-copy p {
+            color: var(--ink-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .venue-facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 32px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .venue-fact-item span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--ink-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .venue-fact-item strong {
+            font-weight: 500;
+            color: var(--ink-primary);
+            font-size: 0.95rem;
+        }
+
+        /* Schedule & Attire Bento Grid */
+        .schedule-attire-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .editorial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .editorial-card h2 {
+            font-size: 2.4rem;
+            margin-bottom: 14px;
+        }
+
+        .editorial-card > p {
+            color: var(--ink-secondary);
+            margin-bottom: 36px;
+        }
+
+        /* Architectural Timeline */
+        .day-timeline {
+            list-style: none;
+            position: relative;
+        }
+
+        .day-timeline li {
+            display: grid;
+            grid-template-columns: 84px 24px 1fr;
+            align-items: baseline;
+            padding-bottom: 28px;
+            position: relative;
+        }
+
+        .day-timeline li:last-child {
+            padding-bottom: 0;
+        }
+
+        .day-timeline li:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 95px;
+            top: 18px;
+            bottom: 0;
+            width: 1px;
+            background: var(--border-hairline);
+        }
+
+        .t-time {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .t-node {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--ink-muted);
+            justify-self: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .day-timeline li.is-highlight .t-time {
+            color: var(--terracotta);
+        }
+
+        .day-timeline li.is-highlight .t-node {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 5px var(--terracotta-soft);
+        }
+
+        .t-detail strong {
+            display: block;
+            font-weight: 600;
+            color: var(--ink-primary);
+            font-size: 1.02rem;
+        }
+
+        .t-detail span {
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+        }
+
+        /* Side Cards Stack (Weather/Dress + Afterparty) */
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .pine-card {
+            background: var(--pine-deep);
+            color: #F7F4EE;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .pine-card .eyebrow {
+            color: #E3B69D;
+        }
+
+        .pine-card h3 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            color: #FFFFFF;
+        }
+
+        .pine-card p {
+            color: rgba(247, 244, 238, 0.82);
+            font-size: 0.96rem;
+            margin-bottom: 16px;
+        }
+
+        .pine-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .weather-pill-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .weather-pill {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            color: #FFFFFF;
+        }
+
+        .afterparty-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 36px 40px;
+        }
+
+        .afterparty-card h3 {
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+        }
+
+        .afterparty-card p {
+            color: var(--ink-secondary);
+            font-size: 0.96rem;
+        }
+
+        /* Interactive Seoul & Travel Dossier (Tabs) */
+        .dossier-header {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 44px auto;
+        }
+
+        .dossier-header h2 {
+            font-size: clamp(2.3rem, 4.5vw, 3.3rem);
+            margin-bottom: 14px;
+        }
+
+        .dossier-header p {
+            color: var(--ink-secondary);
+        }
+
+        .tab-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            color: var(--ink-secondary);
+            padding: 12px 24px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--ink-primary);
+            color: var(--ink-primary);
+        }
+
+        .tab-btn.active {
+            background: var(--ink-primary);
+            border-color: var(--ink-primary);
+            color: #F7F4EE;
+        }
+
+        .tab-panel {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            box-shadow: var(--shadow-soft);
+            animation: panelFade 0.4s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dossier-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+        }
+
+        .dossier-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--ink-primary);
+        }
+
+        .dossier-item p {
+            color: var(--ink-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+        }
+
+        .dossier-list {
+            list-style: none;
+        }
+
+        .dossier-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 14px;
+            color: var(--ink-secondary);
+            font-size: 0.96rem;
+        }
+
+        .dossier-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--terracotta);
+            font-weight: 600;
+        }
+
+        .dossier-list strong {
+            color: var(--ink-primary);
+            font-weight: 600;
+        }
+
+        .address-box {
+            background: var(--bg-surface);
+            border-left: 3px solid var(--terracotta);
+            padding: 20px 24px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-bottom: 28px;
+        }
+
+        .address-box strong {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .address-box span {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+        }
+
+        .seoul-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .seoul-cat-card {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 28px;
+        }
+
+        .seoul-cat-card h3 {
+            font-size: 1.55rem;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
+            color: var(--pine-deep);
+        }
+
+        .pro-tip-banner {
+            grid-column: 1 / -1;
+            background: var(--terracotta-soft);
+            border: 1px solid rgba(184, 93, 59, 0.25);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            color: var(--ink-primary);
+            font-size: 0.95rem;
+        }
+
+        /* Horizontal Journey Timeline (Ready when uncommented) */
         .journey-scroll-container {
             display: flex;
             overflow-x: auto;
             gap: 24px;
-            padding: 8px 0 24px 0;
+            padding: 12px 0 28px 0;
             margin-top: 32px;
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
-            /* Flex-start ensures each card shrink-wraps its height perfectly instead of stretching */
-            align-items: flex-start; 
+            align-items: flex-start;
         }
-        
-        .journey-scroll-container::-webkit-scrollbar { height: 8px; }
-        .journey-scroll-container::-webkit-scrollbar-track { background: var(--inset-bg); border-radius: 4px; }
-        .journey-scroll-container::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.5); border-radius: 4px; }
-        .journey-scroll-container::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        .journey-scroll-container::-webkit-scrollbar { height: 6px; }
+        .journey-scroll-container::-webkit-scrollbar-track { background: var(--bg-surface); border-radius: 4px; }
+        .journey-scroll-container::-webkit-scrollbar-thumb { background: var(--terracotta); border-radius: 4px; }
 
         .journey-milestone {
             flex: 0 0 85%;
-            max-width: 480px;
+            max-width: 460px;
             scroll-snap-align: center;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
-        /* Horizontal Timeline Logic */
         .journey-track {
             display: flex;
-            align-items: flex-start; /* Ensures dots don't move vertically if titles are 2 lines */
-            gap: 16px;
+            align-items: center;
+            gap: 14px;
             position: relative;
-            z-index: 1;
-            padding-left: 6px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .journey-track::before {
-            content: '';
-            position: absolute;
-            top: 14px; /* Locked horizontally based on the top edge */
-            left: 10px; 
-            width: calc(100% + 24px); 
-            height: 1px; 
-            background-color: var(--divider);
-            z-index: -1;
-        }
-
-        .journey-milestone:last-child .journey-track::before {
-            display: none; 
         }
 
         .track-dot {
-            width: 9px;
-            height: 9px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
-            background-color: var(--accent);
-            box-shadow: 0 0 0 5px var(--alt-bg), 0 0 0 8px rgba(212, 175, 55, 0.15); 
+            background: var(--terracotta);
+            box-shadow: 0 0 0 5px var(--terracotta-soft);
             flex-shrink: 0;
-            margin-top: 10px; /* Pushes the dot down to perfectly center with the first line of text */
         }
 
         .journey-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.45rem;
-            color: var(--accent);
-            margin: 0;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
             font-weight: 600;
-            background-color: var(--alt-bg); 
-            padding-right: 16px; 
-            line-height: 1.4;
+            color: var(--ink-primary);
         }
 
-        /* The Box Containing the Content */
         .journey-card {
-            background-color: var(--inset-bg);
-            border: 1px solid var(--divider);
-            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
             padding: 24px;
-            display: flex;
-            flex-direction: column;
-            height: auto; 
+            box-shadow: var(--shadow-soft);
         }
-        
+
         .journey-desc {
-            color: var(--text-muted);
-            margin: 0;
-            font-size: 1.05rem;
-            line-height: 1.5;
+            color: var(--ink-secondary);
+            font-size: 0.98rem;
         }
 
-        /* Animated Swipe Indicator */
-        .swipe-indicator {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 8px;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 12px;
-            padding-right: 12px;
-            animation: pulse-indicator 2.5s infinite ease-in-out;
-        }
-
-        .swipe-indicator svg {
-            animation: bounce-right 2s infinite ease-in-out;
-            color: var(--accent);
-        }
-
-        @keyframes pulse-indicator {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 1; }
-        }
-
-        @keyframes bounce-right {
-            0%, 100% { transform: translateX(0); }
-            50% { transform: translateX(6px); }
-        }
-
-        /* --- ADVANCED CSS QUANTITY QUERIES --- */
-        /* Dynamic Photo Collage Layout inside Milestones */
         .milestone-photos {
             display: flex;
-            flex-wrap: wrap; 
-            gap: 12px;
-            margin-top: 20px;
-            align-content: center;
-            justify-content: center; 
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            justify-content: center;
         }
-        
+
         .journey-image-wrapper {
-            /* Default: Allow up to 3 columns per row (for 3, 5, or 6 images) */
-            flex: 1 1 calc(33.333% - 12px); 
-            max-width: 100%; /* Default max */
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            flex: 1 1 calc(33.333% - 10px);
+            border-radius: 8px;
             cursor: zoom-in;
             overflow: hidden;
-            background-color: rgba(0,0,0,0.2);
+            background: var(--bg-surface);
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
         .journey-image-wrapper img {
+            width: 100%;
+            max-height: 140px;
+            object-fit: cover;
             display: block;
-            width: auto; 
-            max-width: 100%; 
-            max-height: 140px; /* Default height */
-            object-fit: contain;
             transition: transform 0.4s ease;
         }
-        
-        .journey-image-wrapper:hover img {
-            transform: scale(1.05);
-        }
 
-        /* Rule for exactly 1 Image */
-        .journey-image-wrapper:first-child:nth-last-child(1) { 
-            flex: 1 1 100%; 
-        }
-        .journey-image-wrapper:first-child:nth-last-child(1) img { 
-            max-height: 260px; 
-        }
-        
-        /* Rule for exactly 2 Images or 4 Images (Locks them to 2 per row) */
+        .journey-image-wrapper:hover img { transform: scale(1.05); }
+        .journey-image-wrapper:first-child:nth-last-child(1) { flex: 1 1 100%; }
+        .journey-image-wrapper:first-child:nth-last-child(1) img { max-height: 260px; }
         .journey-image-wrapper:first-child:nth-last-child(2),
         .journey-image-wrapper:first-child:nth-last-child(2) ~ .journey-image-wrapper,
         .journey-image-wrapper:first-child:nth-last-child(4),
-        .journey-image-wrapper:first-child:nth-last-child(4) ~ .journey-image-wrapper { 
-            flex: 1 1 calc(50% - 12px); 
-            max-width: calc(50% - 6px); /* Prevents flex-grow from stretching one to 100% width if orphaned */
-        }
-        .journey-image-wrapper:first-child:nth-last-child(2) img,
-        .journey-image-wrapper:first-child:nth-last-child(2) ~ .journey-image-wrapper img { 
-            max-height: 180px; 
+        .journey-image-wrapper:first-child:nth-last-child(4) ~ .journey-image-wrapper {
+            flex: 1 1 calc(50% - 10px);
+            max-width: calc(50% - 5px);
         }
 
-        /* Rule for 5 or 6+ Images (Forces 3 columns, and prevents bottom row from looking huge) */
-        .journey-image-wrapper:first-child:nth-last-child(n+5),
-        .journey-image-wrapper:first-child:nth-last-child(n+5) ~ .journey-image-wrapper {
-            flex: 1 1 calc(33.333% - 12px);
-            max-width: calc(50% - 6px); /* For 5 photos, the bottom 2 will expand cleanly to 50% each */
+        .swipe-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            color: var(--ink-muted);
+            font-size: 0.88rem;
+            margin-top: 8px;
         }
-        .journey-image-wrapper:first-child:nth-last-child(n+5) img,
-        .journey-image-wrapper:first-child:nth-last-child(n+5) ~ .journey-image-wrapper img {
-            max-height: 110px; /* Slight shrink for very large collages */
-        }
-        /* ------------------------------------- */
 
-        /* Full-Screen Image Lightbox Styling */
-        .lightbox-modal {
-            background-color: transparent;
+        /* Gifts & RSVP Split Layout */
+        .gifts-rsvp-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .gifts-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 44px;
+        }
+
+        .gifts-panel h2 {
+            font-size: 2.3rem;
+            margin-bottom: 16px;
+        }
+
+        .gifts-panel > p {
+            color: var(--ink-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 16px;
+        }
+
+        .gift-transfer-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 28px;
+        }
+
+        .gift-row {
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .gift-row:last-child {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .gift-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--ink-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .gift-value {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            letter-spacing: 0.02em;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .copy-iban-btn {
+            background: transparent;
+            border: 1px solid var(--ink-primary);
+            color: var(--ink-primary);
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .copy-iban-btn:hover {
+            background: var(--ink-primary);
+            color: #FFFFFF;
+        }
+
+        .mobilepay-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #5A78FF;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .mobilepay-link:hover {
+            background: #4866EB;
+            transform: translateY(-1px);
+        }
+
+        .gift-hint {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        /* Editorial RSVP Card */
+        .rsvp-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            box-shadow: var(--shadow-elevated);
+            position: relative;
+        }
+
+        .rsvp-panel h2 {
+            font-size: 2.6rem;
+            margin-bottom: 8px;
+        }
+
+        .rsvp-panel > p {
+            color: var(--ink-secondary);
+            margin-bottom: 32px;
+        }
+
+        .field-group {
+            margin-bottom: 26px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-primary);
+            margin-bottom: 10px;
+        }
+
+        .guest-input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--ink-primary);
+            transition: border-color 0.25s ease, background 0.25s ease;
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--terracotta);
+            background: #FFFFFF;
+        }
+
+        .add-guest-btn {
+            background: none;
             border: none;
-            padding: 0;
+            color: var(--terracotta);
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .add-guest-btn:hover {
+            opacity: 0.75;
+        }
+
+        .remove-guest-btn {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-hairline);
+            color: var(--ink-secondary);
+            border-radius: var(--radius-md);
+            width: 48px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .remove-guest-btn:hover {
+            border-color: #C94A4A;
+            color: #C94A4A;
+        }
+
+        /* Interactive Segmented Toggle Pills (Replaces Dropdowns) */
+        .segmented-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .segment-option {
+            position: relative;
+        }
+
+        .segment-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .segment-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 16px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .segment-option input[type="radio"]:checked + .segment-label {
+            background: var(--pine-deep);
+            border-color: var(--pine-deep);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(36, 51, 44, 0.2);
+        }
+
+        .segment-option input[type="radio"]:focus-visible + .segment-label {
+            outline: 2px solid var(--terracotta);
+            outline-offset: 2px;
+        }
+
+        .rsvp-submit-btn {
+            width: 100%;
+            padding: 16px 24px;
+            background: var(--terracotta);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.25s ease;
+            margin-top: 8px;
+        }
+
+        .rsvp-submit-btn:hover:not(:disabled) {
+            background: #9E4B2C;
+            transform: translateY(-2px);
+        }
+
+        .rsvp-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .direct-contact-footer {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-hairline);
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .direct-contact-footer a {
+            color: var(--ink-primary);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--terracotta);
+        }
+
+        /* Footer */
+        .site-footer {
+            text-align: center;
+            padding: 56px 24px 80px 24px;
+            color: var(--ink-muted);
+            font-size: 0.88rem;
+        }
+
+        .site-footer .footer-names {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--ink-primary);
+            margin-bottom: 6px;
+        }
+
+        /* Modals & Lightbox */
+        dialog.editorial-modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            max-width: 440px;
+            width: 90vw;
+            margin: auto;
+            box-shadow: var(--shadow-elevated);
+            text-align: center;
+        }
+
+        dialog.editorial-modal::backdrop {
+            background: rgba(27, 30, 27, 0.55);
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-check {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--terracotta-soft);
+            color: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 1.5rem;
+        }
+
+        dialog.editorial-modal h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        dialog.editorial-modal p {
+            color: var(--ink-secondary);
+            margin-bottom: 24px;
+        }
+
+        .modal-close-pill {
+            background: var(--ink-primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 28px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Lightbox */
+        .lightbox-modal {
+            background: transparent;
+            border: none;
             width: 100vw;
             height: 100vh;
             max-width: 100vw;
             max-height: 100vh;
             margin: 0;
-            overflow: hidden;
         }
-        
+
         .lightbox-modal::backdrop {
-            background: rgba(15, 17, 13, 0.95);
-            backdrop-filter: blur(6px);
+            background: rgba(18, 20, 18, 0.94);
+            backdrop-filter: blur(8px);
         }
-        
+
         .lightbox-content {
-            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -474,560 +1305,442 @@
             width: 100%;
             height: 100%;
             padding: 24px;
-            box-sizing: border-box;
         }
-        
+
         .lightbox-img {
             max-width: 100%;
-            max-height: 85vh;
+            max-height: 82vh;
             object-fit: contain;
-            border-radius: 4px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border-radius: 8px;
         }
-        
+
         .lightbox-caption {
-            color: var(--text-main);
+            color: #F7F4EE;
             margin-top: 16px;
-            font-size: 1.15rem;
-            font-family: 'Playfair Display', serif;
-            text-align: center;
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
         }
-        
+
         .lightbox-close-btn {
             position: absolute;
             top: 24px;
             right: 24px;
-            background: rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: white;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            font-size: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-        
-        .lightbox-close-btn:hover {
-            background: var(--accent);
-            color: var(--bg-color);
-            border-color: var(--accent);
-            transform: scale(1.05);
-        }
-
-        /* Modal Trigger Buttons Group */
-        .modal-buttons-group {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-top: 32px;
-        }
-
-        .tips-button {
-            background-color: var(--inset-bg);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 24px;
-            width: 100%;
-            text-align: left;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s ease;
-        }
-
-        .tips-button:hover { background-color: #353D2E; }
-
-        .tips-button span:first-child {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            color: var(--accent);
-        }
-
-        .tips-button .plus-icon {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 300;
-            color: var(--text-muted);
-        }
-
-        /* Full-Screen Informational Modal Styling */
-        .tips-modal {
-            background-color: var(--alt-bg);
-            border: 1px solid var(--divider);
-            border-radius: 12px;
-            width: 90vw;
-            max-width: 700px;
-            max-height: 85vh;
-            padding: 0;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-            margin: auto; 
-        }
-        
-        .tips-modal::backdrop {
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(4px); 
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 32px;
-            border-bottom: 1px solid var(--divider);
-            position: sticky;
-            top: 0;
-            background-color: var(--alt-bg);
-            border-top-left-radius: 12px;
-            border-top-right-radius: 12px;
-            z-index: 10;
-        }
-
-        .modal-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--accent);
-            margin: 0;
-        }
-
-        .close-modal-btn {
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 1.4rem;
-            cursor: pointer;
-            padding: 8px;
-            transition: color 0.3s ease;
-        }
-
-        .close-modal-btn:hover { color: var(--accent); }
-
-        .modal-content {
-            padding: 32px;
-            overflow-y: auto;
-        }
-
-        .modal-content h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            color: var(--text-main);
-            margin: 24px 0 12px 0;
-            border-bottom: 1px solid var(--divider);
-            padding-bottom: 8px;
-        }
-
-        .modal-content h3:first-child { margin-top: 0; }
-
-        .modal-content ul {
-            padding-left: 20px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin: 0 0 24px 0;
-        }
-        
-        .modal-content ul:last-child { margin-bottom: 0; }
-        .modal-content li { margin-bottom: 16px; line-height: 1.8; }
-        .modal-content strong { color: var(--text-main); }
-        .modal-content p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 16px; }
-
-        /* Highlighted Timeline Event */
-        .timeline li.highlight-event .time,
-        .timeline li.highlight-event .event {
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        /* Visual Timeline for Schedule */
-        .timeline { list-style: none; padding: 0; margin: 40px 0 0 0; position: relative; }
-        .timeline::before {
-            content: ''; position: absolute; top: 5px; bottom: 20px; left: 80px;
-            width: 1px; background-color: var(--divider);
-        }
-        .timeline li { display: flex; margin-bottom: 30px; position: relative; }
-        .timeline li::before {
-            content: ''; position: absolute; left: 76px; top: 8px; width: 9px; height: 9px;
-            border-radius: 50%; background-color: var(--accent); 
-            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1); 
-        }
-        .timeline .time { font-weight: 600; width: 60px; flex-shrink: 0; color: var(--accent); text-align: right; padding-right: 0; margin-top: 1px; }
-        .timeline .event { color: var(--text-muted); margin-left: 45px; flex: 1; font-size: 1.05rem; }
-
-        /* Professional Account Box Styling */
-        .account-box {
-            display: flex; flex-direction: column; gap: 16px; margin-top: 32px;
-        }
-        
-        .account-item {
-            background-color: var(--inset-bg); padding: 24px; border-radius: 12px;
-            text-align: center; border: 1px solid var(--divider);
-        }
-
-        .account-name {
-            font-size: 1.3rem; color: var(--accent); margin-bottom: 8px; font-weight: 600;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .account-details {
-            font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-main);
-            margin-bottom: 16px; letter-spacing: 0.03em;
-        }
-
-        .account-bank {
-            color: var(--text-muted); font-size: 0.95rem; display: block; margin-bottom: 4px;
-        }
-
-        .copy-btn {
-            background: transparent; border: 1px solid var(--accent);
-            color: var(--accent); padding: 8px 24px; border-radius: 30px; font-size: 0.95rem;
-            cursor: pointer; transition: all 0.3s ease; font-family: 'Inter', sans-serif;
-        }
-
-        .copy-btn:hover {
-            background: var(--accent); color: var(--bg-color);
-        }
-
-        /* MobilePay Button */
-        .mobilepay-btn {
-            background: #5A78FF; 
-            border: none;
-            color: #FFFFFF; padding: 10px 24px; border-radius: 30px; font-size: 1rem;
-            cursor: pointer; transition: all 0.3s ease; font-family: 'Inter', sans-serif;
-            font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
-            text-decoration: none; margin-top: 16px; gap: 8px; width: auto;
-        }
-
-        .mobilepay-btn:hover {
-            background: #4a66eb; transform: translateY(-2px); color: #ffffff; border: none;
-        }
-
-        /* The Custom RSVP Block */
-        .container section.rsvp-block { 
-            background-color: #474F3E; 
-            border: 1px solid rgba(212, 175, 55, 0.6); 
-            animation: fadeInUp 0.8s ease-out forwards, rsvpGlow 1.8s ease-in-out infinite alternate;
-        }
-
-        @keyframes rsvpGlow {
-            0% { box-shadow: 0 8px 30px rgba(0,0,0,0.15), 0 0 10px rgba(212, 175, 55, 0.2); }
-            100% { box-shadow: 0 8px 30px rgba(0,0,0,0.15), 0 0 45px rgba(212, 175, 55, 0.8); }
-        }
-
-        /* RSVP Form Styling */
-        .rsvp-form {
-            margin-top: 32px;
-            text-align: left;
-            background-color: var(--bg-color); 
-            padding: 32px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        /* Dynamic Guest Input Styling */
-        .guest-input-row {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .guest-input-row input {
-            flex: 1;
-            margin-bottom: 0;
-        }
-
-        .add-guest-btn {
-            background: none;
-            border: none;
-            color: var(--accent);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 24px;
-            transition: opacity 0.3s ease;
-        }
-
-        .add-guest-btn:hover { opacity: 0.7; }
-
-        .remove-guest-btn {
-            background-color: transparent;
-            border: 1px solid rgba(255,255,255,0.1);
-            color: var(--text-muted);
-            border-radius: 8px;
-            width: 50px;
-            cursor: pointer;
             font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-
-        .remove-guest-btn:hover {
-            border-color: #ff4a4a;
-            color: #ff4a4a;
-        }
-
-        .form-group {
-            margin-bottom: 24px;
-        }
-
-        .form-group label {
-            display: block;
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 14px 16px;
-            background-color: var(--alt-bg);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            color: var(--text-main);
-            font-size: 1.05rem;
-            box-sizing: border-box;
-            outline: none;
-            font-family: 'Inter', sans-serif;
-            transition: border-color 0.3s ease;
-        }
-
-        .form-input:focus {
-            border-color: var(--accent);
-        }
-
-        .form-input::placeholder {
-            color: rgba(192, 195, 183, 0.5); 
-        }
-
-        select.form-input {
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23D4AF37%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-            background-repeat: no-repeat;
-            background-position: right 16px top 50%;
-            background-size: 12px auto;
             cursor: pointer;
         }
-        
-        select.form-input option {
-            background-color: var(--alt-bg);
-            color: var(--text-main);
-        }
 
-        .submit-btn {
-            width: 100%;
-            padding: 16px;
-            background-color: var(--inset-bg);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            border-radius: 8px;
-            font-size: 1.15rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 8px;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .submit-btn:hover:not(:disabled) {
-            background-color: #353D2E;
-            transform: translateY(-2px);
-        }
-
-        .submit-btn:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        .contact-alternatives {
-            margin-top: 24px;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--divider);
-            padding-top: 24px;
-        }
-
-        .contact-alternatives a {
-            color: var(--text-main);
-            border-bottom: 1px solid var(--accent);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        .contact-alternatives a:hover { color: var(--accent); }
-
-        /* Mobile Adjustments */
-        @media (max-width: 700px) {
-            .hero-wrapper { padding: 16px; } 
-            .hero h1 { font-size: 3.5rem; }
-            
-            .container section { 
-                padding: 40px 24px; 
-                margin-bottom: 24px; 
-            }
-            .container section:first-of-type { margin-top: 16px; }
-            
-            .split-section { flex-direction: column-reverse; gap: 32px; }
-            .split-image-side { flex: none; width: 100%; height: 240px; }
-            
-            .timeline::before { left: 5px; }
-            .timeline li { flex-direction: column; margin-bottom: 28px; }
-            .timeline li::before { left: 1px; top: 7px; }
-            .timeline .time { text-align: left; margin-left: 25px; margin-bottom: 6px; }
-            .timeline .event { margin-left: 25px; }
-            
-            .journey-title { font-size: 1.25rem; }
-            .journey-card { padding: 20px; }
-            
-            /* Responsive quantity queries for small screens */
-            .journey-image-wrapper img { max-height: 90px; } 
-            .journey-image-wrapper:first-child:nth-last-child(1) img { max-height: 200px; }
-            .journey-image-wrapper:first-child:nth-last-child(2) img,
-            .journey-image-wrapper:first-child:nth-last-child(2) ~ .journey-image-wrapper img { max-height: 140px; }
-            .journey-image-wrapper:first-child:nth-last-child(n+5) img,
-            .journey-image-wrapper:first-child:nth-last-child(n+5) ~ .journey-image-wrapper img { max-height: 80px; }
-            
-            /* Lightbox tweaks */
-            .lightbox-close-btn { top: 16px; right: 16px; width: 36px; height: 36px; font-size: 1.2rem; }
-            
-            .modal-header { padding: 20px 24px; }
-            .modal-content { padding: 24px; }
-
-            .floating-rsvp {
-                bottom: 24px;
-                right: 24px;
-                padding: 10px 24px;
-                font-size: 1.1rem;
+        /* Responsive Design */
+        @media (max-width: 920px) {
+            .venue-grid,
+            .schedule-attire-grid,
+            .gifts-rsvp-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
 
-            .rsvp-form { padding: 24px 20px; }
-            .account-item { padding: 20px 16px; }
+            .venue-image-card {
+                aspect-ratio: 16 / 11;
+            }
+
+            .dossier-grid-2,
+            .seoul-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .top-nav {
+                top: auto;
+                bottom: 18px;
+                padding: 8px 10px 8px 18px;
+                gap: 14px;
+            }
+
+            .top-nav.visible {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            .nav-links a:not(.nav-rsvp-pill) {
+                display: none;
+            }
+
+            .hero {
+                padding: 12px;
+            }
+
+            .hero-frame {
+                height: calc(100svh - 24px);
+                padding: 24px;
+            }
+
+            .hero-bottom-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .hero-meta {
+                gap: 24px;
+            }
+
+            .section-block {
+                padding: 72px 0;
+            }
+
+            .editorial-card,
+            .pine-card,
+            .afterparty-card,
+            .tab-panel,
+            .gifts-panel,
+            .rsvp-panel {
+                padding: 32px 24px;
+            }
+
+            .countdown-strip {
+                gap: 8px;
+                padding: 20px 12px;
+            }
+
+            .day-timeline li {
+                grid-template-columns: 68px 20px 1fr;
+            }
+
+            .day-timeline li:not(:last-child)::after {
+                left: 77px;
+            }
+
+            .segmented-group {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Boxed Hero Section -->
-    <div class="hero-wrapper">
-        <section class="hero">
-            <h1>Bomin & Juuso</h1>
-            <p>1st of May, 2027</p>
-            <p><strong>Sunwoongak</strong>, <strong>Seoul</strong></p>
-            
-            <!-- Glowing Down Arrow -->
-            <a href="#welcome" class="scroll-arrow" aria-label="Scroll down">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-            </a>
-        </section>
-    </div>
+    <!-- Floating Glassmorphic Navigation -->
+    <nav class="top-nav" id="top-nav" aria-label="Primary Navigation">
+        <a href="#" class="nav-monogram">B &amp; J</a>
+        <div class="nav-links">
+            <a href="#venue">The Venue</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#guide">Seoul Guide</a>
+            <a href="#gifts">Gifts</a>
+            <a href="#rsvp-section" class="nav-rsvp-pill">RSVP</a>
+        </div>
+    </nav>
 
-    <!-- Floating RSVP Button (Fades in on scroll) -->
-    <a href="#rsvp-section" id="floating-rsvp" class="floating-rsvp">RSVP</a>
+    <!-- Editorial Full-Bleed Framed Hero -->
+    <header class="hero">
+        <div class="hero-frame">
+            <div class="hero-bg" role="img" aria-label="Bomin and Juuso"></div>
 
-    <!-- Content Sections wrapped in Cards -->
-    <div class="container">
-        
-        <!-- Welcome Section -->
-        <section class="info-block centered-block" id="welcome">
-            <h2>Welcome</h2>
-            <p>We are overjoyed to welcome you to South Korea to celebrate our marriage.</p>
-            
-            <span class="wedding-date-highlight">1st of May, 2027</span>
-            
-            <p>We will gather with our closest family and friends to exchange our vows and begin our next chapter together. Bringing our two cultures and families together in <strong>Seoul</strong> is a dream come true, and having you there to share in this special day would mean the world to us.</p>
+            <div class="hero-top-bar">
+                <span>Wedding Invitation</span>
+                <span>선운각 · 서울</span>
+            </div>
+
+            <div class="hero-center">
+                <span class="hero-korean-sub">보민 &amp; 유소</span>
+                <h1 class="hero-title">Bomin <span class="amp">&amp;</span> Juuso</h1>
+            </div>
+
+            <div class="hero-bottom-bar">
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <span>Date</span>
+                        <strong>1st of May, 2027</strong>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span>Location</span>
+                        <strong>Sunwoongak, Seoul</strong>
+                    </div>
+                </div>
+
+                <a href="#welcome" class="hero-scroll-cta">
+                    <span>Explore</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <polyline points="19 12 12 19 5 12"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+
+        <!-- Welcome & Live Countdown -->
+        <section class="section-block reveal" id="welcome">
+            <div class="welcome-grid">
+                <span class="eyebrow">Together with their families</span>
+                <h2 class="welcome-heading">Two Cultures, <em>One Celebration</em> in Seoul</h2>
+                <p class="welcome-lead">We are overjoyed to welcome you to South Korea to celebrate our marriage on the <strong>1st of May, 2027</strong>.</p>
+                <p class="welcome-lead">We will gather with our closest family and friends to exchange our vows and begin our next chapter together. Bringing our two cultures and families together in <strong>Seoul</strong> is a dream come true, and having you there to share in this special day would mean the world to us.</p>
+
+                <!-- Live Countdown to May 1, 2027 12:00 KST -->
+                <div class="countdown-strip" aria-label="Countdown to the wedding">
+                    <div class="countdown-unit">
+                        <span class="countdown-num" id="cd-days">---</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-num" id="cd-hours">--</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-num" id="cd-mins">--</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-num" id="cd-secs">--</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- The Venue -->
-        <section class="split-section">
-            <div class="split-text">
-                <h2>The Venue</h2>
-                <p>Nestled at the foothills of the Bukhansan mountains, <strong>Sunwoongak</strong> is a stunning traditional Korean estate, known as a <em>hanok</em>. With its sweeping wooden rooflines and serene natural surroundings, it offers a peaceful retreat from the bustling city of Seoul. We are thrilled to share this beautiful piece of Korean heritage with you as we celebrate our marriage.</p>
-            </div>
-            <div class="split-image-side"></div>
-        </section>
+        <section class="section-block reveal" id="venue">
+            <div class="venue-grid">
+                <div class="venue-image-card">
+                    <img src="sunwoongak.jpeg" alt="Sunwoongak Traditional Hanok Estate in Bukhansan, Seoul">
+                    <div class="venue-badge">
+                        <div>
+                            <strong>Sunwoongak · 선운각</strong>
+                            <span>Bukhansan Foothills, Gangbuk-gu, Seoul</span>
+                        </div>
+                    </div>
+                </div>
 
-        <!-- The Schedule -->
-        <section class="info-block">
-            <h2>The Day's Flow</h2>
-            <p>Korean weddings have a slightly different rhythm than Finnish ones! The main event is beautifully concise, focusing on the ceremony and a shared meal in the early afternoon.</p>
-            
-            <ul class="timeline">
-                <li>
-                    <span class="time">11:30</span>
-                    <span class="event">Guests arrive.</span>
-                </li>
-                <li class="highlight-event">
-                    <span class="time">12:00</span>
-                    <span class="event">The wedding ceremony begins.</span>
-                </li>
-                <li>
-                    <span class="time">12:30</span>
-                    <span class="event">Dining buffet opens.</span>
-                </li>
-                <li>
-                    <span class="time">15:00</span>
-                    <span class="event">Ceremony ends.</span>
-                </li>
-                <li>
-                    <span class="time">18:00</span>
-                    <span class="event">Afterparty in Seoul.</span>
-                </li>
-            </ul>
-        </section>
+                <div class="venue-copy">
+                    <span class="eyebrow">The Setting</span>
+                    <h2>A Traditional Hanok Beneath Bukhansan</h2>
+                    <p>Nestled at the foothills of the Bukhansan mountains, <strong>Sunwoongak</strong> is a stunning traditional Korean estate, known as a <em>hanok</em>.</p>
+                    <p>With its sweeping wooden rooflines and serene natural surroundings, it offers a peaceful retreat from the bustling city of Seoul. We are thrilled to share this beautiful piece of Korean heritage with you as we celebrate our marriage.</p>
 
-        <!-- Weather & Dress Code -->
-        <section class="info-block">
-            <h2>Weather & Dress&nbsp;Code</h2>
-            <p>Early May is one of the most beautiful times to visit South Korea. You can expect mild, pleasant spring weather, with daytime temperatures generally hovering around 18–22°C. Evenings cool down to around 10–13°C, so a light jacket or wrap is recommended for the afterparty. Historically, early May offers clear, sunny skies with very little chance of rain.</p>
-            <p>For the celebration, we kindly invite you to dress in smart, polished attire — whether it’s a neat blazer and slacks, a blouse and midi skirt, or a classic suit or evening dress. Whatever makes you feel best, we’d love for you to wear it (just leave white for the bride!).</p>
-        </section>
-
-        <!-- Travel & Logistics -->
-        <section class="info-block">
-            <h2>Travel & Logistics</h2>
-            <p>Click the sections below for detailed information regarding accommodation recommendations, navigation, and tips for making the most out of your stay in Seoul.</p>
-            
-            <div class="modal-buttons-group">
-                <!-- Accommodation Modal Trigger -->
-                <button id="open-accommodation" class="tips-button" aria-label="Open accommodation info">
-                    <span>Where to Stay</span>
-                    <span class="plus-icon">+</span>
-                </button>
-
-                <!-- Venue Navigation Modal Trigger -->
-                <button id="open-venue-nav" class="tips-button" aria-label="Open venue navigation info">
-                    <span>Getting to the Venue</span>
-                    <span class="plus-icon">+</span>
-                </button>
-
-                <!-- Tips Modal Trigger -->
-                <button id="open-tips" class="tips-button" aria-label="Open tips for exploring Seoul">
-                    <span>Tips for Exploring Seoul</span>
-                    <span class="plus-icon">+</span>
-                </button>
+                    <div class="venue-facts">
+                        <div class="venue-fact-item">
+                            <span>Arrival</span>
+                            <strong>11:30 AM KST</strong>
+                        </div>
+                        <div class="venue-fact-item">
+                            <span>Ceremony</span>
+                            <strong>12:00 PM Noon</strong>
+                        </div>
+                        <div class="venue-fact-item">
+                            <span>Nearest Station</span>
+                            <strong>Bukhansan Ui (Exit 2)</strong>
+                        </div>
+                        <div class="venue-fact-item">
+                            <span>Shuttle Service</span>
+                            <strong>Complimentary 10-min ride</strong>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Our Journey Horizontal Scrolling Milestones (Temporarily commented out) -->
-        <!-- 
-        <section class="info-block" id="journey">
-            <h2>Our Journey</h2>
-            <p>From our first adventures to the special day.</p>
+        <!-- Schedule, Weather & Dress Code, Afterparty -->
+        <section class="section-block reveal" id="schedule">
+            <div class="schedule-attire-grid">
+                <!-- Left: Day's Flow -->
+                <div class="editorial-card">
+                    <span class="eyebrow">Order of Events</span>
+                    <h2>The Day's Flow</h2>
+                    <p>Korean weddings have a slightly different rhythm than Finnish ones! The main event is beautifully concise, focusing on the ceremony and a shared meal in the early afternoon.</p>
+
+                    <ul class="day-timeline">
+                        <li>
+                            <span class="t-time">11:30</span>
+                            <span class="t-node"></span>
+                            <div class="t-detail">
+                                <strong>Guests Arrive</strong>
+                                <span>Welcome refreshments &amp; garden mingling at Sunwoongak.</span>
+                            </div>
+                        </li>
+                        <li class="is-highlight">
+                            <span class="t-time">12:00</span>
+                            <span class="t-node"></span>
+                            <div class="t-detail">
+                                <strong>The Wedding Ceremony Begins</strong>
+                                <span>Exchange of vows in the courtyard.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="t-time">12:30</span>
+                            <span class="t-node"></span>
+                            <div class="t-detail">
+                                <strong>Dining Buffet Opens</strong>
+                                <span>Celebratory luncheon and toasts.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="t-time">15:00</span>
+                            <span class="t-node"></span>
+                            <div class="t-detail">
+                                <strong>Ceremony Concludes</strong>
+                                <span>Afternoon break to rest or freshen up in central Seoul.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="t-time">18:00</span>
+                            <span class="t-node"></span>
+                            <div class="t-detail">
+                                <strong>Afterparty in Seoul</strong>
+                                <span>Evening drinks, music, and celebration deep into the night.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right: Weather, Dress Code & Afterparty -->
+                <div class="side-stack">
+                    <div class="pine-card">
+                        <span class="eyebrow">Spring in Seoul</span>
+                        <h3>Weather &amp; Dress Code</h3>
+                        <div class="weather-pill-row">
+                            <span class="weather-pill">Day: 18–22°C</span>
+                            <span class="weather-pill">Evening: 10–13°C</span>
+                            <span class="weather-pill">Clear &amp; Sunny</span>
+                        </div>
+                        <p>Early May is one of the most beautiful times to visit South Korea. Expect mild, pleasant spring weather during the day, cooling down in the evening—a light jacket or wrap is recommended for the afterparty.</p>
+                        <p>For the celebration, we kindly invite you to dress in <strong>smart, polished attire</strong> — whether it’s a neat blazer and slacks, a blouse and midi skirt, or a classic suit or evening dress. Whatever makes you feel best, we’d love for you to wear it (just leave white for the bride!).</p>
+                    </div>
+
+                    <div class="afterparty-card">
+                        <span class="eyebrow">Evening Celebration</span>
+                        <h3>The Afterparty</h3>
+                        <p>For those guests who wish to join, the celebration continues in the evening. We will be hosting an afterparty starting around <strong>6:00 PM</strong> in central Seoul in a nice venue! The party will continue deep into the night!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Travel & Seoul Guide (Tabbed Dossier) -->
+        <section class="section-block reveal" id="guide">
+            <div class="dossier-header">
+                <span class="eyebrow">Guest Handbook</span>
+                <h2>Travel &amp; Exploring Seoul</h2>
+                <p>Everything you need for booking your stay, reaching Sunwoongak smoothly, and experiencing the best of Seoul.</p>
+            </div>
+
+            <div class="tab-bar" role="tablist" aria-label="Travel and Seoul Guide Tabs">
+                <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-stay">Where to Stay</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-venue-nav">Getting to the Venue</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-seoul">Exploring Seoul</button>
+            </div>
+
+            <!-- Tab 1: Where to Stay -->
+            <div class="tab-panel active" id="tab-stay" role="tabpanel">
+                <div class="dossier-grid-2">
+                    <div class="dossier-item">
+                        <span class="eyebrow">Best Base</span>
+                        <h3>Our Recommendation: Myeongdong</h3>
+                        <p>For our guests traveling from Finland, we highly recommend booking your hotel in the <strong>Myeongdong</strong> area. It is centrally located and serves as the perfect base for exploring the city.</p>
+                        <p>Myeongdong is famous for its vibrant street food night markets, fantastic shopping, and lively atmosphere, while also offering seamless public transport connections to historical palaces, modern districts, and nightlife in Itaewon.</p>
+                    </div>
+                    <div class="dossier-item">
+                        <span class="eyebrow">Helpful Advice</span>
+                        <h3>A Quick Note on Location</h3>
+                        <p>We <strong>do not recommend</strong> booking a hotel close to the wedding venue.</p>
+                        <p>While Sunwoongak is set in stunning nature in the northern foothills of Seoul, it is quite far from the city's main attractions, restaurants, and shopping areas. Staying centrally in areas like Myeongdong will make exploring the city much easier and your overall trip much more enjoyable!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Getting to the Venue -->
+            <div class="tab-panel" id="tab-venue-nav" role="tabpanel">
+                <div class="address-box">
+                    <strong>Sunwoongak (선운각)</strong>
+                    <span>223 Samyang-ro 173-gil, Gangbuk-gu, Seoul (우이동 260-6) · Tel: 0507-1399-1105</span>
+                </div>
+
+                <div class="dossier-grid-2">
+                    <div class="dossier-item">
+                        <h3>Free Shuttle Bus (Recommended)</h3>
+                        <ul class="dossier-list">
+                            <li><strong>Where:</strong> Take the subway to <strong>Bukhansan Ui Station</strong> (Ui-Sinseol Line) and use <strong>Exit 2</strong>. Walk about 30 meters to the front of the <em>Nonghyup Scholarship Center (농협장학관)</em>. Staff will be there to guide you!</li>
+                            <li><strong>Details:</strong> Shuttles depart immediately as groups gather for a quick 10-minute ride up to the venue. They will run continuously based on the situation.</li>
+                        </ul>
+                    </div>
+
+                    <div class="dossier-item">
+                        <h3>By Car, Taxi, or City Bus</h3>
+                        <ul class="dossier-list">
+                            <li><strong>Car or Taxi:</strong> Search for <strong>'Sunwoongak 260-6' (선운각 260-6)</strong> in Naver Map. Upon arrival, parking guides will direct you to the large parking lot.</li>
+                            <li><strong>City Bus (Ui-dong Terminus):</strong> Buses 109, 120, 130, 144, 1167.</li>
+                            <li><strong>City Bus (Doseonsa Entrance):</strong> Buses 101, 151, 163, Nowon15, 1144.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Exploring Seoul -->
+            <div class="tab-panel" id="tab-seoul" role="tabpanel">
+                <div class="seoul-categories">
+                    <div class="pro-tip-banner">
+                        <strong>Pro Tip — Download Catchtable:</strong> Many popular spots in Seoul use virtual queues instead of traditional walk-in lines. Download the <strong>Catchtable</strong> app (available in a Global version for international phone numbers) before your trip to join waitlists remotely and make reservations—you’ll definitely want it for top-rated spots like the Bib Gourmand pork gomtang below.
+                    </div>
+
+                    <div class="seoul-cat-card">
+                        <h3>Getting Around</h3>
+                        <ul class="dossier-list">
+                            <li><strong>Navigate like a Local:</strong> Google Maps does not provide walking directions in Korea. Download <strong>Naver Map</strong> (or KakaoMap) before you arrive—it's essential for navigating the city!</li>
+                            <li><strong>T-Money Card:</strong> The easiest way to pay for public transit. Buy and top up a T-Money card (cash only) at any convenience store like CU, GS25, or 7-Eleven.</li>
+                            <li><strong>Airport to City:</strong> Trains (AREX) and Airport Limousine buses are great from Incheon Airport. Buying initial tickets at manned counters with cash or credit card is easiest.</li>
+                            <li><strong>Taxis:</strong> <strong>Uber</strong> works perfectly in Seoul, dispatching local "UT" taxis and charging your linked card automatically.</li>
+                        </ul>
+                    </div>
+
+                    <div class="seoul-cat-card">
+                        <h3>Sights &amp; Culture</h3>
+                        <ul class="dossier-list">
+                            <li><strong>Palaces &amp; Hanboks:</strong> Visit <strong>Gyeongbokgung Palace</strong>. Renting and wearing a traditional <em>hanbok</em> nearby grants free palace entry! (Note: palaces often close on Tuesdays).</li>
+                            <li><strong>Hanok Village:</strong> Wander through <strong>Bukchon Hanok Village</strong> to see hundreds of traditional Korean homes nestled in the heart of the modern city.</li>
+                            <li><strong>Namsan Seoul Tower:</strong> Head up to the base level viewing decks (free entry) for breathtaking panoramic views of Seoul, especially at sunset.</li>
+                        </ul>
+                    </div>
+
+                    <div class="seoul-cat-card">
+                        <h3>Food &amp; Drink</h3>
+                        <ul class="dossier-list">
+                            <li><strong>Korean BBQ (Gogi-gui):</strong> An absolute must—look for pork belly (<em>samgyeopsal</em>) or marinated beef ribs (<em>galbi</em>) cooked right at your table.</li>
+                            <li><strong>Korean Fried Chicken (Chimaek):</strong> Crispy, double-fried chicken paired with cold draft beer (<em>maekju</em>). Order half-and-half (<em>ban-ban</em>)!</li>
+                            <li><strong>Pork Gomtang (Dwaeji Gomtang):</strong> Slow-simmered clear pork bone broth with sliced pork and rice. Visit <strong>Okdongsik</strong> (Michelin Bib Gourmand in Hapjeong/Mapo) via Catchtable.</li>
+                            <li><strong>Markets &amp; Classics:</strong> Explore <strong>Gwangjang Market</strong> or <strong>Myeongdong</strong> for <em>tteokbokki</em>, <em>bindaetteok</em>, and <em>hotteok</em>, or try <em>bibimbap</em>, <em>kimchi jjigae</em>, and chilled <em>naengmyeon</em>.</li>
+                            <li><strong>Cafe Culture:</strong> Explore legendary coffee and brunch spots in neighborhoods like Seongsu-dong or Yeonnam-dong.</li>
+                        </ul>
+                    </div>
+
+                    <div class="seoul-cat-card">
+                        <h3>Shopping, Nightlife &amp; Extras</h3>
+                        <ul class="dossier-list">
+                            <li><strong>Myeongdong Shopping:</strong> Visit Lotte Department Store and surrounding streets. Carry your physical passport for immediate tax-free discounts at checkout.</li>
+                            <li><strong>Itaewon Nightlife:</strong> The lively streets behind the Hamilton Hotel in <strong>Itaewon</strong> feature a great mix of bars, lounges, and clubs.</li>
+                            <li><strong>Translation:</strong> Download <strong>Papago</strong> for the most accurate Korean-to-English translations.</li>
+                            <li><strong>Tipping:</strong> There is <strong>no tipping</strong> in South Korea—it is not expected in restaurants, taxis, or hotels!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Journey Horizontal Scrolling Milestones (Temporarily commented out, preserved with original image filenames) -->
+        <!--
+        <section class="section-block reveal" id="journey">
+            <div class="dossier-header">
+                <span class="eyebrow">Our Story</span>
+                <h2>Our Journey</h2>
+                <p>From our first adventures to the special day.</p>
+            </div>
             
             <div class="journey-scroll-container">
-                
                 <div class="journey-milestone">
                     <div class="journey-track">
                         <div class="track-dot"></div>
@@ -1036,12 +1749,8 @@
                     <div class="journey-card">
                         <p class="journey-desc">... to meet Bomin for the first time abroad.</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="1photo1 Large.jpeg" alt="Traveling" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="1photo2 Large.jpeg" alt="Flight Radar" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="1photo1 Large.jpeg" alt="Traveling" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="1photo2 Large.jpeg" alt="Flight Radar" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1054,15 +1763,9 @@
                     <div class="journey-card">
                         <p class="journey-desc">Amazing Korean charcoal barbeque and some skyline views from Namsan Tower!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="2photo1 Large.jpeg" alt="BBQ" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="2photo2 Large.jpeg" alt="BBQ" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="2photo3 Large.jpeg" alt="Juuso at Namsan." loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="2photo1 Large.jpeg" alt="BBQ" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="2photo2 Large.jpeg" alt="BBQ" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="2photo3 Large.jpeg" alt="Juuso at Namsan." loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1075,21 +1778,11 @@
                     <div class="journey-card">
                         <p class="journey-desc">Metropolitan vibes, cafes, Hanoks, palaces and shopping!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="3photo1 Large.jpeg" alt="Seoul selfie" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="3photo2 Large.jpeg" alt="Bomin in Hanok Village" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="3photo3 Large.jpeg" alt="Juuso in cafe" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="3photo4 Large.jpeg" alt="Palace" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="3photo5 Large.jpeg" alt="Myeong-Dong shopping" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="3photo1 Large.jpeg" alt="Seoul selfie" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="3photo2 Large.jpeg" alt="Bomin in Hanok Village" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="3photo3 Large.jpeg" alt="Juuso in cafe" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="3photo4 Large.jpeg" alt="Palace" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="3photo5 Large.jpeg" alt="Myeong-Dong shopping" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1102,24 +1795,12 @@
                     <div class="journey-card">
                         <p class="journey-desc">Dotonbori, Ramen, Japanese whiskey, Teppanyaki and Tonkatsu!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="4photo1 Large.jpeg" alt="Dotonbori" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="4photo2 Large.jpeg" alt="Ferris wheel" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="4photo3 Large.jpeg" alt="Ramen" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="4photo4 Large.jpeg" alt="Whiskey" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="4photo5 Large.jpeg" alt="Teppanyaki" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="4photo6 Large.jpeg" alt="Tonkatsu" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="4photo1 Large.jpeg" alt="Dotonbori" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="4photo2 Large.jpeg" alt="Ferris wheel" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="4photo3 Large.jpeg" alt="Ramen" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="4photo4 Large.jpeg" alt="Whiskey" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="4photo5 Large.jpeg" alt="Teppanyaki" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="4photo6 Large.jpeg" alt="Tonkatsu" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1132,18 +1813,10 @@
                     <div class="journey-card">
                         <p class="journey-desc">... we keep on touch!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="5photo1 Large.jpeg" alt="Videocalling" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="5photo2 Large.jpeg" alt="Videocalling" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="5photo3 Large.jpeg" alt="Juuso in outstation!" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="5photo4 Large.jpeg" alt="Bomin in outstation!" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="5photo1 Large.jpeg" alt="Videocalling" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="5photo2 Large.jpeg" alt="Videocalling" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="5photo3 Large.jpeg" alt="Juuso in outstation!" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="5photo4 Large.jpeg" alt="Bomin in outstation!" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1156,18 +1829,10 @@
                     <div class="journey-card">
                         <p class="journey-desc">...joining each others layovers!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="6photo1 Large.jpeg" alt="Amsterdam" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="6photo2 Large.jpeg" alt="Japan" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="6photo3 Large.jpeg" alt="Singapore" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="6photo4 Large.jpeg" alt="Food!" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="6photo1 Large.jpeg" alt="Amsterdam" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="6photo2 Large.jpeg" alt="Japan" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="6photo3 Large.jpeg" alt="Singapore" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="6photo4 Large.jpeg" alt="Food!" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1180,24 +1845,12 @@
                     <div class="journey-card">
                         <p class="journey-desc">...families, and friends!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="7photo1 Large.jpeg" alt="Mansku" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="7photo2 Large.jpeg" alt="River swim" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="7photo3 Large.jpeg" alt="River cruise" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="7photo4 Large.jpeg" alt="Chilling" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="7photo5 Large.jpeg" alt="Hiking" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="7photo6 Large.jpeg" alt="Sauna!" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="7photo1 Large.jpeg" alt="Mansku" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="7photo2 Large.jpeg" alt="River swim" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="7photo3 Large.jpeg" alt="River cruise" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="7photo4 Large.jpeg" alt="Chilling" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="7photo5 Large.jpeg" alt="Hiking" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="7photo6 Large.jpeg" alt="Sauna!" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1210,24 +1863,12 @@
                     <div class="journey-card">
                         <p class="journey-desc">...with each other!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="8photo1 Large.jpeg" alt="Romantic" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="8photo2 Large.jpeg" alt="Dinner" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="8photo3 Large.jpeg" alt="Ramen" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="8photo4 Large.jpeg" alt="Japan" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="8photo5 Large.jpeg" alt="Driving" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="8photo6 Large.jpeg" alt="Mr. Chic Choc" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="8photo1 Large.jpeg" alt="Romantic" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="8photo2 Large.jpeg" alt="Dinner" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="8photo3 Large.jpeg" alt="Ramen" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="8photo4 Large.jpeg" alt="Japan" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="8photo5 Large.jpeg" alt="Driving" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="8photo6 Large.jpeg" alt="Mr. Chic Choc" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1240,15 +1881,9 @@
                     <div class="journey-card">
                         <p class="journey-desc">...From Rome!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="9photo1 Large.jpeg" alt="Ring in flight deck" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="9photo2 Large.jpeg" alt="Engagement ring" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="9photo3 Large.jpeg" alt="Happy man" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="9photo1 Large.jpeg" alt="Ring in flight deck" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="9photo2 Large.jpeg" alt="Engagement ring" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="9photo3 Large.jpeg" alt="Happy man" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1261,15 +1896,9 @@
                     <div class="journey-card">
                         <p class="journey-desc">...and gets a YES!!!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="10photo1 Large.jpeg" alt="Proposal" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="10photo2 Large.jpeg" alt="Hug" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="10photo3 Large.jpeg" alt="Ring" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="10photo1 Large.jpeg" alt="Proposal" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="10photo2 Large.jpeg" alt="Hug" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="10photo3 Large.jpeg" alt="Ring" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -1282,247 +1911,135 @@
                     <div class="journey-card">
                         <p class="journey-desc">...expecting you to join our wedding!</p>
                         <div class="milestone-photos">
-                            <div class="journey-image-wrapper">
-                                <img src="11photo1 Large.jpeg" alt="Wedding rings" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="11photo2 Large.jpeg" alt="Celebration" loading="lazy">
-                            </div>
-                            <div class="journey-image-wrapper">
-                                <img src="11photo3 Large.jpeg" alt="Photo booth pics!" loading="lazy">
-                            </div>
+                            <div class="journey-image-wrapper"><img src="11photo1 Large.jpeg" alt="Wedding rings" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="11photo2 Large.jpeg" alt="Celebration" loading="lazy"></div>
+                            <div class="journey-image-wrapper"><img src="11photo3 Large.jpeg" alt="Photo booth pics!" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
-
             </div>
 
             <div class="swipe-indicator">
-                <span>Swipe to explore our journey</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="4" y1="12" x2="20" y2="12"></line>
-                    <polyline points="14 6 20 12 14 18"></polyline>
-                </svg>
+                <span>Swipe to explore our journey →</span>
             </div>
-
         </section>
         -->
 
-        <!-- Afterparty -->
-        <section class="info-block">
-            <h2>The Afterparty</h2>
-            <p>For those guests who wish to join, the celebration continues in the evening. We will be hosting an afterparty starting around <strong>6:00 PM</strong> in central Seoul in a nice venue! Party will continue deep into the night!</p>
-        </section>
+        <!-- Gifts & RSVP Split Section -->
+        <section class="section-block reveal" id="gifts">
+            <div class="gifts-rsvp-grid">
+                
+                <!-- Left: A Note on Gifts -->
+                <div class="gifts-panel">
+                    <span class="eyebrow">Registry &amp; Wishes</span>
+                    <h2>A Note on Gifts</h2>
+                    <p>Having you travel across the globe to celebrate with us is truly the most meaningful gift we could receive. Since we are currently living in Doha and will be traveling light, we kindly ask that no physical gifts be brought to the venue.</p>
+                    <p>If you would still like to bless our marriage with a gift, a monetary contribution towards our future together would be deeply appreciated. This can be sent conveniently via MobilePay or bank transfer.</p>
 
-        <!-- A Note on Gifts -->
-        <section class="info-block centered-block">
-            <h2>A Note on Gifts</h2>
-            <p>Having you travel across the globe to celebrate with us is truly the most meaningful gift we could receive. Since we are currently living in Doha and will be traveling light, we kindly ask that no physical gifts be brought to the venue.</p>
-            <p>If you would still like to bless our marriage with a gift, a monetary contribution towards our future together would be deeply appreciated. This can be sent conveniently via MobilePay or bank transfer.</p>
-
-            <!-- Redesigned Professional Account Box -->
-            <div class="account-box">
-                <div class="account-item">
-                    <div class="account-name">Juuso Anttila</div>
-                    <div class="account-details">
-                        <span class="account-bank">IBAN (Bank Account)</span>
-                        FI66 4503 0010 2152 79
-                    </div>
-                    <div>
-                        <button class="copy-btn" onclick="copyAccount('FI66 4503 0010 2152 79', this)">Copy IBAN</button>
-                    </div>
-                    
-                    <!-- MobilePay Box Section -->
-                    <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--divider);">
-                        <div class="account-details" style="margin-bottom: 12px;">
-                            <span class="account-bank">MobilePay Box</span>
-                            Code: <strong>1864UA</strong>
+                    <div class="gift-transfer-card">
+                        <div class="gift-row">
+                            <span class="gift-label">Recipient · IBAN (Bank Account)</span>
+                            <span class="gift-value">Juuso Anttila — FI66 4503 0010 2152 79</span>
+                            <button type="button" class="copy-iban-btn" onclick="copyAccount('FI66 4503 0010 2152 79', this)">Copy IBAN</button>
                         </div>
-                        
-                        <div>
-                            <!-- Replace the href below with your actual MobilePay share link -->
-                            <a href="https://qr.mobilepay.fi/box/e61e0d3b-795b-4ba9-ad48-bea13ec950b5/pay-in" class="mobilepay-btn" target="_blank" rel="noopener noreferrer">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>
+
+                        <div class="gift-row">
+                            <span class="gift-label">MobilePay Box · Code: 1864UA</span>
+                            <a href="https://qr.mobilepay.fi/box/e61e0d3b-795b-4ba9-ad48-bea13ec950b5/pay-in" class="mobilepay-link" target="_blank" rel="noopener noreferrer">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
                                 </svg>
                                 Open MobilePay
                             </a>
+                            <p class="gift-hint">On mobile, tap the button above. On desktop, open your MobilePay app and enter code <strong>1864UA</strong>.</p>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive RSVP Form -->
+                <div class="rsvp-panel" id="rsvp-section">
+                    <span class="eyebrow">Kindly Reply</span>
+                    <h2>RSVP</h2>
+                    <p>Please confirm your attendance by filling out the form below.</p>
+
+                    <form id="rsvp-form" action="https://formspree.io/f/xqpeelwa" method="POST">
                         
-                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
-                            On mobile, tap the button above. On desktop, open your MobilePay app and enter code <strong>1864UA</strong>.
+                        <div class="field-group">
+                            <label class="field-label">Guest Name(s)</label>
+                            <div id="guest-names-container">
+                                <div class="guest-input-row">
+                                    <input type="text" name="Guest_Name" class="text-input" required placeholder="e.g. Juuso Anttila">
+                                </div>
+                            </div>
+                            <button type="button" id="add-guest-btn" class="add-guest-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Add another guest
+                            </button>
                         </div>
+
+                        <div class="field-group">
+                            <span class="field-label">Attending the Wedding Ceremony?</span>
+                            <div class="segmented-group">
+                                <label class="segment-option">
+                                    <input type="radio" name="Ceremony_Attendance" value="Yes" required>
+                                    <span class="segment-label">Yes, I'll be there</span>
+                                </label>
+                                <label class="segment-option">
+                                    <input type="radio" name="Ceremony_Attendance" value="No" required>
+                                    <span class="segment-label">Unable to attend</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <span class="field-label">Attending the Afterparty in Seoul?</span>
+                            <div class="segmented-group">
+                                <label class="segment-option">
+                                    <input type="radio" name="Afterparty_Attendance" value="Yes" required>
+                                    <span class="segment-label">Yes, count me in</span>
+                                </label>
+                                <label class="segment-option">
+                                    <input type="radio" name="Afterparty_Attendance" value="No" required>
+                                    <span class="segment-label">No, resting early</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="rsvp-submit-btn">Send RSVP</button>
+                    </form>
+
+                    <div class="direct-contact-footer">
+                        <span>Prefer to reach out directly?</span>
+                        <span><strong>WhatsApp:</strong> <a href="https://wa.me/97474495910" target="_blank" rel="noopener noreferrer">+974 7449 5910</a></span>
+                        <span><strong>Email:</strong> <a href="mailto:juuso.anttila@outlook.com">juuso.anttila@outlook.com</a></span>
                     </div>
                 </div>
+
             </div>
         </section>
 
-        <!-- RSVP Block -->
-        <section class="info-block centered-block rsvp-block" id="rsvp-section">
-            <h2>RSVP</h2>
-            <p>Please confirm your attendance by filling out the form below.</strong>.</p>
-            
-            <!-- RSVP Form -->
-            <form class="rsvp-form" id="rsvp-form" action="https://formspree.io/f/xqpeelwa" method="POST">
-                
-                <div class="form-group" id="guests-group">
-                    <label>Guest Name</label>
-                    <div id="guest-names-container">
-                        <div class="guest-input-row">
-                            <!-- Naming it Guest_Name will automatically group them in Formspree -->
-                            <input type="text" name="Guest_Name" class="form-input" required placeholder="e.g. Juuso Anttila">
-                        </div>
-                    </div>
-                    
-                    <button type="button" id="add-guest-btn" class="add-guest-btn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                        Add another guest
-                    </button>
-                </div>
-                
-                <div class="form-group">
-                    <label for="ceremony">Attending the Wedding Ceremony?</label>
-                    <select id="ceremony" name="Ceremony_Attendance" class="form-input" required>
-                        <option value="" disabled selected>Please select...</option>
-                        <option value="Yes">Yes</option>
-                        <option value="No">No</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="afterparty">Attending the Afterparty in Seoul?</label>
-                    <select id="afterparty" name="Afterparty_Attendance" class="form-input" required>
-                        <option value="" disabled selected>Please select...</option>
-                        <option value="Yes">Yes</option>
-                        <option value="No">No</option>
-                    </select>
-                </div>
+    </main>
 
-                <button type="submit" class="submit-btn">Send RSVP</button>
-            </form>
+    <footer class="site-footer">
+        <div class="footer-names">Bomin &amp; Juuso</div>
+        <div>1st of May, 2027 · Sunwoongak, Seoul</div>
+    </footer>
 
-            <div class="contact-alternatives">
-                If you prefer, you can also RSVP or reach out directly:<br><br>
-                <strong>WhatsApp:</strong> <a href="https://wa.me/97474495910" target="_blank">+974 7449 5910</a><br>
-                <strong>Email:</strong> <a href="mailto:juuso.anttila@outlook.com">juuso.anttila@outlook.com</a>
-            </div>
-        </section>
-    </div>
-
-    <!-- The Native HTML Modal overlay for Accommodation -->
-    <dialog id="accommodation-modal" class="tips-modal">
-        <div class="modal-header">
-            <h2>Where to Stay</h2>
-            <button id="close-accommodation" class="close-modal-btn" aria-label="Close accommodation info">✕</button>
-        </div>
-        <div class="modal-content">
-            <h3>Our Recommendation</h3>
-            <p>For our guests traveling from Finland, we highly recommend booking your hotel in the <strong>Myeongdong</strong> area. It is centrally located and serves as the perfect base for exploring the city. Myeongdong is famous for its vibrant street food night markets, fantastic shopping, and lively atmosphere, while also offering seamless public transport connections to both historical palaces, modern districts and nightlife in Itaewon.</p>
-            
-            <h3>A Quick Note on Location</h3>
-            <p>We <strong>do not recommend</strong> booking a hotel close to the wedding venue. While the venue is set in stunning nature in the northern foothills of Seoul, it is quite far from the city's main attractions, restaurants, and shopping areas. Staying centrally in areas like Myeongdong will make exploring the city much easier and your overall trip much more enjoyable!</p>
-        </div>
-    </dialog>
-
-    <!-- The Native HTML Modal overlay for Venue Navigation -->
-    <dialog id="venue-nav-modal" class="tips-modal">
-        <div class="modal-header">
-            <h2>Getting to the Venue</h2>
-            <button id="close-venue-nav" class="close-modal-btn" aria-label="Close venue navigation info">✕</button>
-        </div>
-        <div class="modal-content">
-            <p><strong>Sunwoongak (선운각)</strong><br>
-            223 Samyang-ro 173-gil, Gangbuk-gu, Seoul<br>
-            (우이동 260-6)<br>
-            Tel: 0507-1399-1105</p>
-
-            <h3>Free Shuttle Bus (Recommended)</h3>
-            <ul>
-                <li><strong>Where:</strong> Take the subway to <strong>Bukhansan Ui Station</strong> (Ui-Sinseol Line) and use <strong>Exit 2</strong>. Walk about 30 meters to the front of the <em>Nonghyup Scholarship Center (농협장학관)</em>. Staff will be there to guide you!</li>
-                <li><strong>Details:</strong> Shuttles depart immediately as groups gather for a quick 10-minute ride up to the venue. They will run continuously based on the situation.</li>
-            </ul>
-
-            <h3>By Car or Taxi</h3>
-            <ul>
-                <li>Search for <strong>'Sunwoongak 260-6' (선운각 260-6)</strong> in your navigation app (like Naver Map).</li>
-                <li>Upon arrival, parking guides will direct you to the large parking lot where they will assist you.</li>
-            </ul>
-
-            <h3>By City Bus</h3>
-            <ul>
-                <li><strong>Ui-dong Terminus:</strong> Buses 109, 120, 130, 144, 1167</li>
-                <li><strong>Doseonsa Entrance:</strong> Buses 101, 151, 163, Nowon15, 1144</li>
-            </ul>
-        </div>
-    </dialog>
-
-    <!-- The Native HTML Modal overlay for Seoul Tips -->
-    <dialog id="tips-modal" class="tips-modal">
-        <div class="modal-header">
-            <h2>Exploring Seoul</h2>
-            <button id="close-tips" class="close-modal-btn" aria-label="Close tips">✕</button>
-        </div>
-        <div class="modal-content">
-            
-            <h3>Getting Around</h3>
-            <ul>
-                <li><strong>Navigate like a Local:</strong> Google Maps does not provide walking directions in Korea. We highly recommend downloading <strong>Naver Map</strong> (or KakaoMap) before you arrive—it's essential for navigating the city!</li>
-                <li><strong>T-Money Card:</strong> The easiest way to pay for public transit. You can buy and top up a T-Money card (cash only) at any convenience store like CU, GS25, or 7-Eleven.</li>
-                <li><strong>Airport to City:</strong> Trains (AREX) and Airport Limousine buses are excellent ways to get from Incheon Airport to Seoul. However, because local cards are often needed at automated kiosks, buying your initial tickets at the manned airport counters with cash or a credit card might be easiest.</li>
-                <li><strong>Taxis:</strong> <strong>Uber</strong> works perfectly in Seoul. It automatically dispatches local "UT" taxis and charges your linked card, skipping any language or payment barriers entirely.</li>
-            </ul>
-
-            <h3>Sights & Culture</h3>
-            <ul>
-                <li><strong>Palaces & Hanboks:</strong> A visit to <strong>Gyeongbokgung Palace</strong> is highly recommended. If you rent and wear a traditional <em>hanbok</em> from one of the nearby rental shops, your entry to the palace is completely free! (Be sure to check opening hours, as palaces often close on Tuesdays).</li>
-                <li><strong>Hanok Village:</strong> Wander through the beautifully preserved <strong>Bukchon Hanok Village</strong> to see hundreds of traditional Korean homes nestled right in the middle of the modern city.</li>
-                <li><strong>Namsan Seoul Tower:</strong> For breathtaking views of the massive cityscape, head up to the base level of Namsan Tower. The viewing decks at the base are free and offer a stunning panorama, especially at sunset.</li>
-            </ul>
-
-            <h3>Food &amp; Drink</h3>
-                <p><strong>Pro Tip — Download Catchtable:</strong> Many popular spots in Seoul use virtual queues instead of traditional walk-in lines. Download the <strong>Catchtable</strong> app (available in a Global version for international phone numbers) before your trip to join waitlists remotely and make reservations—you’ll definitely want it for top-rated spots like the Bib Gourmand pork gomtang below.</p>
-                    <ul>
-                        <li><strong>Korean Barbecue (Gogi-gui):</strong> An absolute must, and fantastic restaurants are easy to find on almost every corner. Look for spots specializing in pork belly (<em>samgyeopsal</em>) or marinated beef ribs (<em>galbi</em>), usually cooked right at your table.</li>
-                        <li><strong>Korean Fried Chicken (Chimaek):</strong> Crispy, double-fried, and best paired with an ice-cold draft beer (<em>maekju</em>). Go for half-and-half (<em>ban-ban</em>) to get both classic crispy and sweet-and-spicy glazed (<em>yangnyeom</em>).</li>
-                        <li><strong>Pork Gomtang (Dwaeji Gomtang):</strong> A deeply comforting, slow-simmered clear pork bone broth served with tender sliced pork and rice. Check out <strong>Okdongsik</strong> (a Michelin Bib Gourmand favorite in Hapjeong/Mapo) for one of the best bowls in the city—just make sure to queue via Catchtable early.</li>
-                        <li><strong>Street Food &amp; Markets:</strong> Head to <strong>Gwangjang Market</strong> or <strong>Myeongdong</strong> for classic bites like spicy rice cakes (<em>tteokbokki</em>), mung bean pancakes (<em>bindaetteok</em>), and sweet syrup-filled pancakes (<em>hotteok</em>).</li>
-                        <li><strong>Everyday Classics:</strong> For quick, casual meals, look out for <em>bibimbap</em> (mixed rice bowls), <em>kimchi jjigae</em> (kimchi stew), and <em>naengmyeon</em> (chilled buckwheat noodles—especially refreshing in May).</li>
-                        <li><strong>Cafe Culture:</strong> Seoul’s cafe scene is legendary, with great coffee and brunch spots tucked into every neighborhood. Use Naver Map to search "Cafe" nearby, or explore trendy areas like Seongsu-dong or Yeonnam-dong.</li>
-                    </ul>
-
-            <h3>Shopping & Nightlife</h3>
-            <ul>
-                <li><strong>Myeongdong Shopping:</strong> Myeongdong is shopping heaven. Visit the massive Lotte Department Store and the surrounding streets. Remember to carry your physical passport—many stores offer immediate tax-free discounts right at the checkout.</li>
-                <li><strong>Itaewon:</strong> For nightlife and partying, the vibrant streets behind the Hamilton Hotel in <strong>Itaewon</strong> are famous for a fantastic mix of bars, lounges, and clubs.</li>
-            </ul>
-
-            <h3>Helpful Extras</h3>
-            <ul>
-                <li><strong>Translation:</strong> Download the <strong>Papago</strong> app for the most accurate Korean-to-English translations (far superior to Google Translate here).</li>
-                <li><strong>Tipping:</strong> There is absolutely <strong>no tipping</strong> in South Korea. It is not expected in restaurants, taxis, or hotels!</li>
-            </ul>
-
-        </div>
-    </dialog>
-
-    <!-- Success Modal Popup -->
-    <dialog id="success-modal" class="tips-modal">
-        <div class="modal-header">
-            <h2>Thank You!</h2>
-            <button id="close-success" class="close-modal-btn" aria-label="Close popup">✕</button>
-        </div>
-        <div class="modal-content" style="text-align: center;">
-            <p style="margin-bottom: 0; font-size: 1.1rem; color: var(--text-main);">
-                Thank you, your form is submitted.
-            </p>
-        </div>
+    <!-- Success Modal -->
+    <dialog id="success-modal" class="editorial-modal">
+        <div class="modal-check">✓</div>
+        <h3>Thank You!</h3>
+        <p>Thank you, your form is submitted. We cannot wait to celebrate with you in Seoul!</p>
+        <button type="button" id="close-success" class="modal-close-pill">Close</button>
     </dialog>
 
     <!-- Image Lightbox Modal -->
     <dialog id="lightbox-modal" class="lightbox-modal">
-        <button id="close-lightbox" class="lightbox-close-btn" aria-label="Close image">✕</button>
+        <button type="button" id="close-lightbox" class="lightbox-close-btn" aria-label="Close image">✕</button>
         <div class="lightbox-content">
             <img id="lightbox-img" class="lightbox-img" src="" alt="">
             <div id="lightbox-caption" class="lightbox-caption"></div>
@@ -1530,143 +2047,101 @@
     </dialog>
 
     <script>
-        // Copy to clipboard function for bank accounts
+        // 1. Live Countdown Timer to May 1, 2027 12:00 KST (+09:00)
+        const weddingTarget = new Date('2027-05-01T12:00:00+09:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = Math.max(0, weddingTarget - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = days;
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 2. Floating Glassmorphic Nav Visibility on Scroll
+        const topNav = document.getElementById('top-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > window.innerHeight * 0.55) {
+                topNav.classList.add('visible');
+            } else {
+                topNav.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        // 3. IntersectionObserver for Smooth Editorial Scroll Reveals
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 4. Interactive Tab Switching for Seoul & Travel Guide
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-tab');
+
+                tabButtons.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                tabPanels.forEach(p => p.classList.remove('active'));
+
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // 5. Copy IBAN to Clipboard
         function copyAccount(text, btnElement) {
             navigator.clipboard.writeText(text).then(() => {
                 const originalText = btnElement.innerText;
                 btnElement.innerText = "Copied!";
-                btnElement.style.backgroundColor = "var(--accent)";
-                btnElement.style.color = "var(--bg-color)";
-                
+                btnElement.style.backgroundColor = "var(--ink-primary)";
+                btnElement.style.color = "#FFFFFF";
+
                 setTimeout(() => {
                     btnElement.innerText = originalText;
                     btnElement.style.backgroundColor = "transparent";
-                    btnElement.style.color = "var(--accent)";
+                    btnElement.style.color = "var(--ink-primary)";
                 }, 2000);
-            }).catch(err => {
-                console.error('Failed to copy text: ', err);
-                alert("Failed to copy. Please try manually.");
+            }).catch(() => {
+                alert("Failed to copy. Please copy manually: " + text);
             });
         }
 
-        // Reusable function to handle opening/closing modals cleanly
-        function setupModal(openBtnId, modalId, closeBtnId) {
-            const modal = document.getElementById(modalId);
-            const openBtn = document.getElementById(openBtnId);
-            const closeBtn = document.getElementById(closeBtnId);
-
-            if(openBtn) {
-                openBtn.addEventListener('click', () => {
-                    modal.showModal();
-                    document.body.style.overflow = 'hidden'; 
-                });
-            }
-
-            if(closeBtn) {
-                closeBtn.addEventListener('click', () => {
-                    modal.close();
-                    document.body.style.overflow = '';
-                });
-            }
-
-            if(modal) {
-                modal.addEventListener('click', (e) => {
-                    const dialogDimensions = modal.getBoundingClientRect();
-                    if (
-                        e.clientX < dialogDimensions.left ||
-                        e.clientX > dialogDimensions.right ||
-                        e.clientY < dialogDimensions.top ||
-                        e.clientY > dialogDimensions.bottom
-                    ) {
-                        modal.close();
-                        document.body.style.overflow = '';
-                    }
-                });
-            }
-        }
-
-        // Initialize Modals
-        setupModal('open-accommodation', 'accommodation-modal', 'close-accommodation');
-        setupModal('open-venue-nav', 'venue-nav-modal', 'close-venue-nav');
-        setupModal('open-tips', 'tips-modal', 'close-tips');
-        
-        // Manual setup for success modal since it opens programmatically
-        const successModal = document.getElementById('success-modal');
-        const closeSuccessBtn = document.getElementById('close-success');
-        
-        closeSuccessBtn.addEventListener('click', () => {
-            successModal.close();
-            document.body.style.overflow = '';
-        });
-        
-        successModal.addEventListener('click', (e) => {
-            const dialogDimensions = successModal.getBoundingClientRect();
-            if (
-                e.clientX < dialogDimensions.left ||
-                e.clientX > dialogDimensions.right ||
-                e.clientY < dialogDimensions.top ||
-                e.clientY > dialogDimensions.bottom
-            ) {
-                successModal.close();
-                document.body.style.overflow = '';
-            }
-        });
-
-        // Lightbox Logic for Journey Images
-        const lightboxModal = document.getElementById('lightbox-modal');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxCaption = document.getElementById('lightbox-caption');
-        const closeLightboxBtn = document.getElementById('close-lightbox');
-        const journeyImages = document.querySelectorAll('.journey-image-wrapper img');
-
-        journeyImages.forEach(img => {
-            img.addEventListener('click', () => {
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
-                lightboxCaption.textContent = img.alt;
-                lightboxModal.showModal();
-                document.body.style.overflow = 'hidden'; 
-            });
-        });
-
-        closeLightboxBtn.addEventListener('click', () => {
-            lightboxModal.close();
-            document.body.style.overflow = '';
-        });
-
-        // Close lightbox if clicking outside the image
-        lightboxModal.addEventListener('click', (e) => {
-            if (e.target === lightboxModal || e.target.classList.contains('lightbox-content')) {
-                lightboxModal.close();
-                document.body.style.overflow = '';
-            }
-        });
-
-        // Floating RSVP Button Logic
-        const floatingRsvp = document.getElementById('floating-rsvp');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > window.innerHeight * 0.6) {
-                floatingRsvp.classList.add('visible');
-            } else {
-                floatingRsvp.classList.remove('visible');
-            }
-        });
-
-        // Dynamic Guest Inputs Logic
+        // 6. Dynamic Guest Inputs Logic
         const guestNamesContainer = document.getElementById('guest-names-container');
         const addGuestBtn = document.getElementById('add-guest-btn');
 
         addGuestBtn.addEventListener('click', () => {
             const newRow = document.createElement('div');
             newRow.className = 'guest-input-row';
-            
+
             const newInput = document.createElement('input');
             newInput.type = 'text';
-            newInput.name = 'Guest_Name'; // Same name so Formspree groups them!
-            newInput.className = 'form-input';
+            newInput.name = 'Guest_Name';
+            newInput.className = 'text-input';
             newInput.required = true;
             newInput.placeholder = 'e.g. Bo Min';
-            
+
             const removeBtn = document.createElement('button');
             removeBtn.type = 'button';
             removeBtn.className = 'remove-guest-btn';
@@ -1677,34 +2152,52 @@
             newRow.appendChild(newInput);
             newRow.appendChild(removeBtn);
             guestNamesContainer.appendChild(newRow);
+            newInput.focus();
         });
 
-        // Formspree AJAX Submission
+        // 7. Formspree AJAX Submission & Success Modal
         const rsvpForm = document.getElementById('rsvp-form');
-        const submitBtn = rsvpForm.querySelector('.submit-btn');
+        const submitBtn = rsvpForm.querySelector('.rsvp-submit-btn');
+        const successModal = document.getElementById('success-modal');
+        const closeSuccessBtn = document.getElementById('close-success');
+
+        closeSuccessBtn.addEventListener('click', () => {
+            successModal.close();
+            document.body.style.overflow = '';
+        });
+
+        successModal.addEventListener('click', (e) => {
+            const rect = successModal.getBoundingClientRect();
+            if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+                successModal.close();
+                document.body.style.overflow = '';
+            }
+        });
 
         rsvpForm.addEventListener("submit", async function(event) {
-            event.preventDefault(); 
-            
+            event.preventDefault();
+
             const originalBtnText = submitBtn.innerText;
             submitBtn.innerText = "Sending...";
             submitBtn.disabled = true;
 
             const data = new FormData(rsvpForm);
-            
+
             try {
                 const response = await fetch(rsvpForm.action, {
                     method: rsvpForm.method,
                     body: data,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    headers: { 'Accept': 'application/json' }
                 });
-                
+
                 if (response.ok) {
-                    rsvpForm.reset(); 
-                    successModal.showModal(); 
-                    document.body.style.overflow = 'hidden'; 
+                    rsvpForm.reset();
+                    // Reset extra guest rows back to 1
+                    const extraRows = guestNamesContainer.querySelectorAll('.guest-input-row:not(:first-child)');
+                    extraRows.forEach(row => row.remove());
+
+                    successModal.showModal();
+                    document.body.style.overflow = 'hidden';
                 } else {
                     alert("Oops! There was a problem submitting your RSVP. Please try again or contact us directly.");
                 }
@@ -1713,6 +2206,34 @@
             } finally {
                 submitBtn.innerText = originalBtnText;
                 submitBtn.disabled = false;
+            }
+        });
+
+        // 8. Image Lightbox Logic (Ready when Our Journey is uncommented)
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeLightboxBtn = document.getElementById('close-lightbox');
+
+        document.querySelectorAll('.journey-image-wrapper img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightboxCaption.textContent = img.alt;
+                lightboxModal.showModal();
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeLightboxBtn.addEventListener('click', () => {
+            lightboxModal.close();
+            document.body.style.overflow = '';
+        });
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal || e.target.classList.contains('lightbox-content')) {
+                lightboxModal.close();
+                document.body.style.overflow = '';
             }
         });
     </script>
