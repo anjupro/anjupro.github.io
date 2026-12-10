@@ -3,157 +3,254 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bomin & Juuso</title>
+    <title>Bomin &amp; Juuso — Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        /* Imported Noto Serif KR for the elegant Korean button text */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Serif+KR:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
-
         :root {
-            --bg-color: #384030; 
-            --inset-bg: #303729; 
-            --text-main: #F4F1EA; 
-            --accent: #D4AF37; 
+            /* Architectural Hanok & Bukhansan Palette */
+            --bg-paper: #F7F4EE;
+            --bg-surface: #EFECE4;
+            --ink-primary: #1B1E1B;
+            --ink-secondary: #545952;
+            --pine-deep: #24332C;
+            --terracotta: #B85D3B;
+            --border-hairline: rgba(27, 30, 27, 0.12);
+            --shadow-elevated: 0 24px 60px rgba(27, 30, 27, 0.14);
+
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-serif-kr: 'Noto Serif KR', 'Cormorant Garamond', serif;
+            --font-sans: 'Plus Jakarta Sans', 'Noto Serif KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            --radius-lg: 20px;
+            --radius-md: 14px;
         }
 
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
+        }
+
+        html, body {
+            min-height: 100%;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Exactly matches your beautifully boxed hero section */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.028;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
         .hero-wrapper {
-            height: 100vh;
-            padding: 24px; 
-            box-sizing: border-box;
-            width: 100%;
-            max-width: 1200px; 
-            margin: 0 auto;
-        }
-
-        .hero {
+            min-height: 100svh;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100%; 
             width: 100%;
-            border-radius: 12px;
-            text-align: center;
-            padding: 0 24px;
-            box-sizing: border-box;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('couple.jpeg');
-            background-size: cover;
-            background-position: center; 
-            box-shadow: 0 10px 40px rgba(0,0,0,0.25); 
-            overflow: hidden;
-            animation: fadeInUp 1s ease-out forwards;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .hero {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: calc(100svh - 48px);
+            min-height: 580px;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            padding: 36px 40px 44px 40px;
+            overflow: hidden;
+            box-shadow: var(--shadow-elevated);
+            color: #FFFFFF;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(
+                180deg,
+                rgba(20, 24, 21, 0.36) 0%,
+                rgba(20, 24, 21, 0.28) 50%,
+                rgba(20, 24, 21, 0.64) 100%
+            ), url('couple.jpeg');
+            background-size: cover;
+            background-position: center 35%;
+            transform: scale(1.03);
+            animation: slowZoom 18s ease-out forwards;
+            z-index: 0;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1.06); }
+            to { transform: scale(1); }
+        }
+
+        .hero-top-bar {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            padding-bottom: 16px;
+        }
+
+        .hero-center {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin: auto 0;
+            padding: 20px 0;
+        }
+
+        .hero-korean-sub {
+            font-family: var(--font-serif-kr);
+            font-size: 0.95rem;
+            letter-spacing: 0.35em;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+            display: block;
         }
 
         .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.8rem; 
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 8.5vw, 6.8rem);
+            font-weight: 400;
             letter-spacing: -0.02em;
-            margin: 0 0 40px 0; 
-            color: #FFFFFF; 
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3); 
+            line-height: 0.98;
+            margin: 0 0 36px 0;
+            color: #FFFFFF;
+            text-shadow: 0 4px 28px rgba(0, 0, 0, 0.28);
+            opacity: 0;
+            animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero h1 .amp {
+            font-style: italic;
+            color: #F3D9C6;
+            padding: 0 0.08em;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Container for the buttons */
         .actions-container {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
             align-items: center;
             width: 100%;
-            max-width: 300px; /* Keeps the buttons neatly sized */
+            max-width: 320px;
+            opacity: 0;
+            animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
         }
 
         /* Side-by-side flags */
         .flag-row {
             display: flex;
-            gap: 16px;
+            gap: 14px;
             width: 100%;
         }
 
-        /* Frosted Glass Button Styling */
+        /* Hanji Frosted Glass Button Styling */
         .nav-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: rgba(48, 55, 41, 0.75); /* Semi-transparent olive */
-            backdrop-filter: blur(10px); /* Creates the frosted glass look */
-            -webkit-backdrop-filter: blur(10px); /* For iPhones */
-            color: var(--text-main);
+            background-color: rgba(247, 244, 238, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: var(--ink-primary);
             text-decoration: none;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 26px rgba(20, 24, 21, 0.22);
             position: relative;
         }
 
-        .nav-btn:not(.disabled-btn):hover {
-            background-color: rgba(48, 55, 41, 0.95);
-            border-color: var(--accent);
+        .nav-btn:hover {
+            background-color: #FFFFFF;
+            border-color: var(--terracotta);
             transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            box-shadow: 0 16px 34px rgba(20, 24, 21, 0.3);
         }
 
         .flag-btn {
-            flex: 1; /* Makes both flags perfectly equal width */
-            padding: 20px 0;
-            font-size: 3rem; /* Massive, clickable emojis */
+            flex: 1;
+            flex-direction: column;
+            gap: 4px;
+            padding: 16px 8px;
             line-height: 1.2;
         }
-        
-        /* Styling for the disabled Korean button */
-        .disabled-btn {
-            opacity: 0.6;
-            cursor: default;
-            /* Override the standard nav-btn link behavior to prevent clicking */
-            pointer-events: none;
-        }
-        
-        /* The coming soon overlay text */
-        .coming-soon-label {
-            position: absolute;
-            bottom: 6px;
-            width: 100%;
-            text-align: center;
-            font-family: 'Noto Serif KR', serif;
-            font-size: 0.7rem;
-            color: var(--accent);
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+
+        .flag-emoji {
+            font-size: 2.35rem;
+            line-height: 1.15;
+            display: block;
         }
 
-        /* Updated Camera Button to be square/balanced with icon on top and stacked text */
+        .flag-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-secondary);
+        }
+
+        .flag-label-ko {
+            font-family: var(--font-serif-kr);
+            letter-spacing: 0.04em;
+            text-transform: none;
+            font-size: 0.82rem;
+        }
+
+        /* Camera Button with icon on top and stacked text */
         .camera-btn {
             flex-direction: column;
-            padding: 24px 16px;
-            width: 100%; 
-            box-sizing: border-box;
-            gap: 10px;
-            border-color: rgba(212, 175, 55, 0.4); 
+            padding: 20px 16px;
+            width: 100%;
+            gap: 8px;
+            background-color: rgba(36, 51, 44, 0.88);
+            color: #F7F4EE;
+            border-color: rgba(243, 217, 198, 0.35);
             text-align: center;
         }
 
         .camera-btn:hover {
-            border-color: var(--accent);
+            background-color: var(--pine-deep);
+            border-color: #F3D9C6;
         }
 
         .camera-btn svg {
-            color: var(--accent);
+            color: #F3D9C6;
             flex-shrink: 0;
             margin-bottom: 2px;
         }
@@ -166,53 +263,95 @@
             width: 100%;
         }
 
-        /* Both English and Korean texts share identical styling as requested */
         .btn-text-en, .btn-text-ko {
-            font-family: 'Inter', 'Noto Serif KR', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 400;
-            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 500;
+            color: #FFFFFF;
             letter-spacing: 0.02em;
+        }
+
+        .btn-text-ko {
+            font-family: var(--font-serif-kr);
+            font-size: 0.95rem;
+            color: rgba(247, 244, 238, 0.88);
+        }
+
+        .hero-bottom-bar {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            letter-spacing: 0.04em;
+            color: rgba(255, 255, 255, 0.88);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            padding-top: 16px;
         }
 
         /* Mobile adjustments */
         @media (max-width: 700px) {
-            .hero-wrapper { padding: 16px; } 
-            .hero h1 { font-size: 3.5rem; margin-bottom: 32px; }
-            .flag-btn { padding: 16px 0; font-size: 2.8rem; }
-            .coming-soon-label { font-size: 0.65rem; bottom: 4px; }
+            .hero-wrapper { padding: 14px; }
+            .hero {
+                height: calc(100svh - 28px);
+                min-height: 540px;
+                padding: 24px 20px 28px 20px;
+            }
+            .hero h1 { margin-bottom: 28px; }
+            .flag-btn { padding: 14px 6px; }
+            .flag-emoji { font-size: 2rem; }
+            .camera-btn { padding: 18px 14px; }
+            .hero-bottom-bar { font-size: 1.05rem; }
         }
     </style>
 </head>
 <body>
     <div class="hero-wrapper">
         <section class="hero">
-            <h1>Bomin & Juuso</h1>
-            
-            <div class="actions-container">
-                <div class="flag-row">
-                    <!-- Finnish Flag links to en.html -->
-                    <a href="en.html" class="nav-btn flag-btn" aria-label="English">
-                        🇬🇧
+            <div class="hero-top-bar">
+                <span>Wedding Invitation</span>
+                <span>선운각 · 서울</span>
+            </div>
+
+            <div class="hero-bg" role="img" aria-label="Bomin and Juuso"></div>
+
+            <div class="hero-center">
+                <span class="hero-korean-sub">보민 &amp; 유소</span>
+                <h1>Bomin <span class="amp">&amp;</span> Juuso</h1>
+
+                <div class="actions-container">
+                    <div class="flag-row">
+                        <!-- English version links to en.html -->
+                        <a href="en.html" class="nav-btn flag-btn" aria-label="English">
+                            <span class="flag-emoji" aria-hidden="true">🇬🇧</span>
+                            <span class="flag-label">English</span>
+                        </a>
+                        <!-- Korean version enabled and links to ko.html -->
+                        <a href="ko.html" class="nav-btn flag-btn" aria-label="Korean">
+                            <span class="flag-emoji" aria-hidden="true">🇰🇷</span>
+                            <span class="flag-label flag-label-ko">한국어</span>
+                        </a>
+                    </div>
+
+                    <!-- Camera Button links to upload.html -->
+                    <a href="upload.html" class="nav-btn camera-btn" aria-label="Share Photos">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        <div class="btn-text-wrapper">
+                            <span class="btn-text-en">Share Photos</span>
+                            <span class="btn-text-ko">사진 공유하기</span>
+                        </div>
                     </a>
-                    <!-- Korean Flag disabled for now -->
-                    <div class="nav-btn flag-btn disabled-btn" aria-label="Korean (Coming Soon)">
-                        🇰🇷
-                        <span class="coming-soon-label">Coming Soon</span>
-                    </div>
                 </div>
-                
-                <!-- Camera Button links to upload.html -->
-                <a href="upload.html" class="nav-btn camera-btn" aria-label="Share Photos">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                        <circle cx="12" cy="13" r="4"></circle>
-                    </svg>
-                    <div class="btn-text-wrapper">
-                        <span class="btn-text-en">Share Photos</span>
-                        <span class="btn-text-ko">사진 공유하기</span>
-                    </div>
-                </a>
+            </div>
+
+            <div class="hero-bottom-bar">
+                <span>1st of May, 2027 · 2027년 5월 1일</span>
             </div>
         </section>
     </div>
