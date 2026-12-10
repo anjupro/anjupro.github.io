@@ -3,51 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Share Photos - Juuso & Bomin</title>
+    <title>Share Photos · 사진 공유하기 — Bomin &amp; Juuso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Serif+KR:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
-
         :root {
-            --bg-color: #384030; 
-            --alt-bg: #434B3A; 
-            --inset-bg: #303729; 
-            --text-main: #F4F1EA; 
-            --text-muted: #C0C3B7; 
-            --accent: #D4AF37; 
-            --divider: rgba(212, 175, 55, 0.15); 
+            /* Architectural Hanok & Bukhansan Palette */
+            --bg-paper: #F7F4EE;
+            --bg-surface: #EFECE4;
+            --bg-card: #FFFFFF;
+            --ink-primary: #1B1E1B;
+            --ink-secondary: #545952;
+            --ink-muted: #848981;
+            --pine-deep: #24332C;
+            --terracotta: #B85D3B;
+            --terracotta-soft: rgba(184, 93, 59, 0.11);
+            --border-hairline: rgba(27, 30, 27, 0.12);
+            --border-strong: rgba(27, 30, 27, 0.25);
+            --shadow-soft: 0 20px 50px rgba(27, 30, 27, 0.06);
+            --shadow-elevated: 0 24px 60px rgba(27, 30, 27, 0.12);
+
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-serif-kr: 'Noto Serif KR', 'Cormorant Garamond', serif;
+            --font-sans: 'Plus Jakarta Sans', 'Noto Serif KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-pill: 999px;
         }
 
-        html { scroll-behavior: smooth; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
 
         body {
-            margin: 0; padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Inter', 'Noto Serif KR', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            line-height: 1.6;
+            min-height: 100svh;
+            line-height: 1.7;
+            word-break: keep-all;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.028;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
 
         h1, h2, h3 {
-            font-family: 'Playfair Display', 'Noto Serif KR', serif;
+            font-family: var(--font-display);
             font-weight: 400;
-            margin: 0;
+            line-height: 1.15;
+        }
+
+        .eyebrow {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            display: inline-block;
+            margin-bottom: 10px;
         }
 
         .container {
-            max-width: 600px;
+            max-width: 640px;
             margin: 0 auto;
-            padding: 30px 20px;
+            padding: 44px 24px 64px 24px;
         }
 
-        /* Floating Card Design */
+        /* Editorial Cards */
         .container section {
-            background-color: var(--alt-bg);
-            border-radius: 12px;
-            padding: 36px 32px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 40px 36px;
             margin-bottom: 24px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-            animation: fadeInUp 0.8s ease-out forwards;
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .container section:nth-of-type(2) {
+            animation-delay: 0.1s;
         }
 
         @keyframes fadeInUp {
@@ -55,229 +108,283 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .centered-block { text-align: center; }
-
-        /* Unified Title Styling */
-        h2 {
-            font-size: 1.8rem;
-            margin-bottom: 12px;
-            color: var(--text-main);
-            position: relative;
-            padding-bottom: 14px;
+        .centered-block {
+            text-align: center;
         }
 
-        .centered-block h2::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            bottom: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--accent);
+        h2 {
+            font-size: clamp(2rem, 4.5vw, 2.55rem);
+            margin-bottom: 14px;
+            color: var(--ink-primary);
         }
 
         p {
-            color: var(--text-muted);
-            margin: 0 0 6px 0;
+            color: var(--ink-secondary);
+            margin: 0 0 8px 0;
             font-size: 1rem;
         }
 
         .ko-sub {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 0.9rem;
-            color: var(--text-muted);
+            font-family: var(--font-serif-kr);
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
             margin: 0;
         }
 
+        /* Input Styling */
         .input-group {
-            margin-bottom: 24px;
+            margin-bottom: 26px;
             text-align: left;
         }
 
         .input-group label {
             display: block;
-            font-size: 1rem;
-            color: var(--text-main);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-primary);
             margin-bottom: 4px;
             font-weight: 600;
         }
 
         .label-ko {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 10px;
+            font-family: var(--font-serif-kr);
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            margin-bottom: 12px;
             display: block;
         }
 
         .name-input {
             width: 100%;
-            padding: 12px 16px;
-            background-color: var(--inset-bg);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            color: var(--text-main);
-            font-size: 1.05rem;
-            box-sizing: border-box;
+            padding: 14px 16px;
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            color: var(--ink-primary);
+            font-size: 1.02rem;
             outline: none;
-            transition: border-color 0.3s ease;
-            font-family: 'Inter', 'Noto Serif KR', sans-serif;
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+            font-family: var(--font-sans);
         }
 
         .name-input:focus {
-            border-color: var(--accent);
+            border-color: var(--terracotta);
+            background-color: #FFFFFF;
         }
 
-        /* The Custom Upload Button */
+        .name-input:disabled {
+            opacity: 0.65;
+            background-color: var(--bg-surface);
+        }
+
+        /* Custom Upload Drop-Button */
         .upload-btn-wrapper {
             position: relative;
             overflow: hidden;
-            display: inline-block;
+            display: block;
             width: 100%;
+            border-radius: var(--radius-md);
         }
 
         .btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: var(--inset-bg);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 16px 20px;
-            border-radius: 8px;
-            font-size: 1.1rem;
+            background-color: var(--pine-deep);
+            color: #F7F4EE;
+            border: 1px solid var(--pine-deep);
+            padding: 20px 24px;
+            border-radius: var(--radius-md);
+            font-size: 1.05rem;
             width: 100%;
-            box-sizing: border-box;
             cursor: pointer;
-            transition: all 0.3s ease;
-            gap: 14px;
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            gap: 16px;
+            box-shadow: 0 10px 24px rgba(36, 51, 44, 0.16);
         }
 
-        .btn:hover { background-color: #353D2E; }
+        .upload-btn-wrapper:hover .btn {
+            background-color: var(--terracotta);
+            border-color: var(--terracotta);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(184, 93, 59, 0.24);
+        }
+
+        .btn svg {
+            color: #F3D9C6;
+            flex-shrink: 0;
+        }
 
         .btn-text-container {
             display: flex;
             flex-direction: column;
             text-align: left;
+            gap: 2px;
+        }
+
+        .btn-text-en {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
         }
 
         .btn-text-ko {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 0.8rem;
-            font-weight: 300;
-            color: var(--text-muted);
+            font-family: var(--font-serif-kr);
+            font-size: 0.86rem;
+            font-weight: 400;
+            color: rgba(247, 244, 238, 0.85);
         }
 
         .upload-btn-wrapper input[type=file] {
             font-size: 100px;
             position: absolute;
-            left: 0;
-            top: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             opacity: 0;
             cursor: pointer;
-            height: 100%;
         }
 
-        /* Screen Wake Tip under button */
+        /* Screen Wake Tip */
         .screen-wake-tip {
-            margin-top: 14px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            margin-top: 18px;
+            padding: 14px 18px;
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-hairline);
+            font-size: 0.86rem;
+            color: var(--ink-secondary);
             text-align: center;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         .screen-wake-tip-ko {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 0.8rem;
-            margin-top: 2px;
-        }
-
-        /* Back Button */
-        .back-container {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .back-link {
-            display: inline-block;
-            color: var(--text-muted);
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-        }
-
-        .back-link:hover {
-            color: var(--text-main);
-            border-bottom: 1px solid var(--text-main);
+            font-family: var(--font-serif-kr);
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            margin-top: 4px;
         }
 
         /* Loading UI */
         #loading-ui {
             display: none;
-            margin-top: 20px;
+            margin-top: 22px;
+            padding: 24px 20px;
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
             text-align: center;
         }
 
         .spinner {
-            border: 3px solid rgba(212, 175, 55, 0.2);
-            width: 26px;
-            height: 26px;
+            border: 3px solid var(--terracotta-soft);
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            border-left-color: var(--accent);
-            animation: spin 1s linear infinite;
-            margin: 0 auto 12px auto;
+            border-left-color: var(--terracotta);
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 14px auto;
         }
 
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
 
         #status-text {
-            color: var(--accent);
+            color: var(--ink-primary);
             font-weight: 600;
-            margin-bottom: 2px;
-            font-size: 1rem;
+            margin-bottom: 6px;
+            font-size: 0.98rem;
         }
-        
+
         #progress-text {
-            color: var(--text-muted);
+            color: var(--ink-secondary);
             font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--terracotta);
+            border-radius: var(--radius-pill);
+            transition: width 0.3s ease;
+        }
+
+        /* Back Button */
+        .back-container {
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ink-primary);
+            text-decoration: none;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            padding: 11px 22px;
+            border-radius: var(--radius-pill);
+            transition: all 0.25s ease;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            background-color: var(--ink-primary);
+            color: #FFFFFF;
+            border-color: var(--ink-primary);
         }
 
         @media (max-width: 700px) {
-            .container { padding: 16px 12px; }
-            .container section { padding: 28px 20px; }
+            .container { padding: 24px 16px 48px 16px; }
+            .container section { padding: 28px 22px; }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        
+
         <!-- Header Section -->
         <section class="info-block centered-block">
+            <span class="eyebrow">Bomin &amp; Juuso · Wedding Album</span>
             <h2>Share Photos / 사진 공유하기</h2>
             <p>Upload your favorite memories directly to our wedding album.</p>
             <p class="ko-sub">예식의 소중한 순간들을 웨딩 앨범에 바로 업로드해 주세요.</p>
         </section>
 
-        <!-- Main Action Section (Name + Upload Button in one box) -->
+        <!-- Main Action Section -->
         <section class="info-block">
             <div class="input-group">
-                <label for="uploader-name">Your name - 성함</label>
-                <span class="label-ko">To know who sent the pictures - 사진을 보내주신 분을 확인하기 위함입니다</span>
+                <label for="uploader-name">Your name — 성함</label>
+                <span class="label-ko">To know who sent the pictures — 사진을 보내주신 분을 확인하기 위함입니다</span>
                 <input type="text" id="uploader-name" class="name-input" placeholder="e.g. Juuso" required />
             </div>
 
             <!-- Upload Interface -->
             <div id="upload-interface" class="upload-btn-wrapper">
-                <button class="btn" id="select-btn">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                <button type="button" class="btn" id="select-btn">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                         <circle cx="12" cy="13" r="4"></circle>
                     </svg>
                     <div class="btn-text-container">
-                        <span>Select Photos</span>
+                        <span class="btn-text-en">Select Photos</span>
                         <span class="btn-text-ko">사진 선택하기</span>
                     </div>
                 </button>
@@ -295,6 +402,9 @@
                 <div class="spinner"></div>
                 <div id="status-text">Uploading... / 업로드 중...</div>
                 <div id="progress-text">Preparing photos</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
             </div>
         </section>
 
@@ -306,7 +416,7 @@
     </div>
 
     <script>
-        // --- PASTE YOUR NEW CLOUD RUN URL HERE ---
+        // --- CLOUD RUN SIGNED URL ENDPOINT ---
         const CLOUD_RUN_URL = 'https://generate-upload-url-240038891443.asia-northeast3.run.app';
 
         const fileInput = document.getElementById('file-input');
@@ -315,6 +425,7 @@
         const loadingUi = document.getElementById('loading-ui');
         const statusText = document.getElementById('status-text');
         const progressText = document.getElementById('progress-text');
+        const progressFill = document.getElementById('progress-fill');
 
         fileInput.addEventListener('change', async (e) => {
             const uploaderName = nameInput.value.trim();
@@ -333,6 +444,7 @@
             loadingUi.style.display = 'block';
             statusText.innerText = "Uploading Original Files... / 원본 파일 업로드 중...";
             progressText.innerText = `Preparing ${files.length} photos...`;
+            progressFill.style.width = '0%';
 
             let successCount = 0;
 
@@ -343,12 +455,12 @@
                     const response = await fetch(CLOUD_RUN_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ 
-                            filename: file.name, 
-                            uploaderName: uploaderName 
+                        body: JSON.stringify({
+                            filename: file.name,
+                            uploaderName: uploaderName
                         })
                     });
-                    
+
                     if (!response.ok) throw new Error('Failed to get upload URL');
                     const { url } = await response.json();
 
@@ -360,9 +472,10 @@
                     });
 
                     if (!uploadResponse.ok) throw new Error('Failed to upload file');
-                    
+
                     successCount++;
                     progressText.innerText = `Uploaded ${successCount} of ${files.length} photos...`;
+                    progressFill.style.width = `${Math.round((successCount / files.length) * 100)}%`;
                 } catch (error) {
                     console.error("Upload failed for", file.name, error);
                 }
@@ -372,15 +485,16 @@
             await Promise.all(uploadPromises);
 
             loadingUi.style.display = 'none';
-            uploadInterface.style.display = 'inline-block';
+            uploadInterface.style.display = 'block';
             nameInput.disabled = false;
-            
+            progressFill.style.width = '0%';
+
             if (successCount === files.length) {
                 alert('Thank you! All your photos have been successfully added to our album.\n감사합니다! 모든 사진이 웨딩 앨범에 성공적으로 추가되었습니다.');
             } else {
                 alert(`Uploaded ${successCount} out of ${files.length} photos. Please try again if some failed.\n총 ${files.length}장 중 ${successCount}장이 업로드되었습니다. 실패한 사진이 있다면 다시 시도해 주세요.`);
             }
-            
+
             fileInput.value = '';
         });
     </script>
