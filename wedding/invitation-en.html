@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bomin &amp; Juuso — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #F7F4EE;
+            --bg-surface: #EFECE4;
+            --ink-primary: #1B1E1B;
+            --ink-secondary: #545952;
+            --ink-muted: #848981;
+            --pine-deep: #24332C;
+            --terracotta: #B85D3B;
+            --border-hairline: rgba(27, 30, 27, 0.16);
+            --border-strong: rgba(27, 30, 27, 0.32);
+
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-serif-kr: 'Noto Serif KR', 'Cormorant Garamond', serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @page {
+            size: 5in 7in;
+            margin: 0;
+        }
+
+        html, body {
+            background-color: #E3DFD5;
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .print-stage {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            gap: 20px;
+        }
+
+        .invitation-card {
+            width: 5in;
+            height: 7in;
+            background-color: var(--bg-paper);
+            position: relative;
+            padding: 0.42in;
+            box-shadow: 0 24px 60px rgba(27, 30, 27, 0.16);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inner-frame {
+            border: 1px solid var(--border-strong);
+            height: 100%;
+            padding: 0.32in 0.34in;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .top-stamp {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-sans);
+            font-size: 8.5pt;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            border-bottom: 1px solid var(--border-hairline);
+            padding-bottom: 10px;
+        }
+
+        .top-stamp .kr-mark {
+            font-family: var(--font-serif-kr);
+            letter-spacing: 0.14em;
+            color: var(--ink-secondary);
+            font-weight: 500;
+        }
+
+        .body-copy {
+            margin: auto 0;
+            padding: 10px 0;
+        }
+
+        .intro-line {
+            font-size: 8.5pt;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-secondary);
+            margin-bottom: 14px;
+        }
+
+        .couple-names {
+            font-family: var(--font-serif);
+            font-size: 38pt;
+            font-weight: 400;
+            line-height: 1.02;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+            margin-bottom: 14px;
+        }
+
+        .couple-names .amp {
+            font-style: italic;
+            color: var(--terracotta);
+            padding: 0 4px;
+        }
+
+        .kr-names {
+            font-family: var(--font-serif-kr);
+            font-size: 10.5pt;
+            letter-spacing: 0.35em;
+            color: var(--ink-secondary);
+            margin-bottom: 18px;
+        }
+
+        .invitation-text {
+            font-family: var(--font-serif);
+            font-size: 12.5pt;
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+            max-width: 3.4in;
+            margin: 0 auto 20px auto;
+        }
+
+        .details-block {
+            border-top: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-hairline);
+            padding: 14px 0;
+            margin: 0 auto 16px auto;
+            width: 100%;
+        }
+
+        .event-date {
+            font-family: var(--font-serif);
+            font-size: 17pt;
+            font-weight: 600;
+            color: var(--pine-deep);
+            letter-spacing: 0.02em;
+            margin-bottom: 4px;
+        }
+
+        .event-time {
+            font-family: var(--font-sans);
+            font-size: 8.5pt;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 10px;
+        }
+
+        .event-venue {
+            font-family: var(--font-serif);
+            font-size: 14.5pt;
+            font-weight: 500;
+            color: var(--ink-primary);
+            margin-bottom: 2px;
+        }
+
+        .event-address {
+            font-family: var(--font-sans);
+            font-size: 8.2pt;
+            color: var(--ink-secondary);
+            line-height: 1.45;
+        }
+
+        .rsvp-note {
+            font-family: var(--font-sans);
+            font-size: 8pt;
+            color: var(--ink-secondary);
+            letter-spacing: 0.04em;
+        }
+
+        /* Bottom QR Slot */
+        .qr-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-hairline);
+            text-align: left;
+        }
+
+        .qr-caption {
+            flex: 1;
+        }
+
+        .qr-caption strong {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 7.5pt;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 3px;
+        }
+
+        .qr-caption span {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 10.5pt;
+            color: var(--ink-primary);
+            line-height: 1.25;
+        }
+
+        .qr-caption small {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 7.5pt;
+            color: var(--ink-muted);
+            margin-top: 3px;
+        }
+
+        .qr-slot {
+            width: 0.88in;
+            height: 0.88in;
+            border: 1px dashed var(--pine-deep);
+            background-color: var(--bg-surface);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--pine-deep);
+            font-family: var(--font-sans);
+            font-size: 6.5pt;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 4px;
+        }
+
+        .print-helper {
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            text-align: center;
+        }
+
+        .print-btn {
+            background-color: var(--pine-deep);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        @media print {
+            html, body {
+                background: none;
+                width: 5in;
+                height: 7in;
+            }
+            .print-stage {
+                min-height: 0;
+                padding: 0;
+                display: block;
+            }
+            .invitation-card {
+                box-shadow: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-stage">
+        <article class="invitation-card" aria-label="Wedding Invitation">
+            <div class="inner-frame">
+                <div class="top-stamp">
+                    <span>Wedding Invitation</span>
+                    <span class="kr-mark">선운각 · 서울</span>
+                </div>
+
+                <div class="body-copy">
+                    <div class="intro-line">Together with their families</div>
+                    <h1 class="couple-names">Bomin <span class="amp">&amp;</span> Juuso</h1>
+                    <div class="kr-names">보민 &amp; 유소</div>
+
+                    <p class="invitation-text">
+                        Joyfully invite you to share in the celebration of their marriage in Seoul.
+                    </p>
+
+                    <div class="details-block">
+                        <div class="event-date">Saturday, 1st of May, 2027</div>
+                        <div class="event-time">Arrival 11:30 · Ceremony 12:00</div>
+                        <div class="event-venue">Sunwoongak (선운각)</div>
+                        <div class="event-address">
+                            223 Samyang-ro 173-gil, Gangbuk-gu, Seoul<br>
+                            Bukhansan Ui Station Exit 2 Shuttle Available
+                        </div>
+                    </div>
+
+                    <div class="rsvp-note">
+                        Kindly RSVP &amp; view travel details via the link or QR code below.
+                    </div>
+                </div>
+
+                <div class="qr-footer">
+                    <div class="qr-caption">
+                        <strong>Digital Invitation &amp; RSVP</strong>
+                        <span>Scan for schedule, directions &amp; reply</span>
+                        <small>anju.pro/wedding</small>
+                    </div>
+                    <!-- Replace this placeholder div with your <img> or SVG QR code -->
+                    <div class="qr-slot">
+                        <span>QR Code</span>
+                        <span>Slot</span>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="print-helper no-print">
+            <span>5&Prime; &times; 7&Prime; print format</span>
+            <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+    </div>
+</body>
+</html>
