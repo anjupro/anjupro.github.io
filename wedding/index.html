@@ -155,6 +155,30 @@
             transform: translateY(-1px);
         }
 
+        .nav-links a.nav-song-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(27, 30, 27, 0.05);
+            border: 1px solid var(--border-hairline);
+            color: var(--ink-primary);
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .nav-links a.nav-song-btn:hover {
+            background: var(--terracotta-soft);
+            border-color: var(--terracotta);
+            color: var(--terracotta);
+            transform: translateY(-1px);
+        }
+
+        #request-song {
+            scroll-margin-top: 110px;
+        }
+
         /* Editorial Hero Section */
         .hero {
             min-height: 100svh;
@@ -1713,7 +1737,11 @@
                 transform: translateX(-50%) translateY(0);
             }
 
-            .nav-links a:not(.nav-rsvp-pill) {
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a:not(.nav-rsvp-pill):not(.nav-song-btn) {
                 display: none;
             }
 
@@ -1790,6 +1818,13 @@
             <a href="#guide">Seoul Guide</a>
             <a href="#gifts">Gifts</a>
             <a href="#share-photos">Photos</a>
+            <a href="#request-song" class="nav-song-btn" aria-label="Request a song" title="Request a song">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+            </a>
             <a href="#rsvp-section" class="nav-rsvp-pill">RSVP</a>
         </div>
     </nav>
@@ -1977,9 +2012,9 @@
                         <h3>The Afterparty</h3>
                         <p>For those guests who wish to join, the celebration continues in the evening. We will be hosting an afterparty starting around <strong>6:00 PM</strong> in central Seoul in a nice venue! The party will continue deep into the night!</p>
 
-                        <div class="song-request-box">
+                    <div class="song-request-box" id="request-song">
                             <span class="song-request-title">Request a Song</span>
-                            <p class="song-request-sub">Drop a track or two that will get you on the dance floor.</p>
+                            <p class="song-request-sub">Drop some tracks that will get you on the dance floor!!</p>
 
                             <form id="song-request-form" action="https://formspree.io/f/xqpeelwa" method="POST" novalidate>
                                 <div id="song-rows-container" class="song-rows-list">
