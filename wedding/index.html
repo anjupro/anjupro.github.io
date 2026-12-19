@@ -651,6 +651,199 @@
             font-size: 0.96rem;
         }
 
+        /* Song Request Form inside Afterparty Card */
+        .song-request-box {
+            margin-top: 26px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .song-request-title {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-primary);
+            margin-bottom: 4px;
+        }
+
+        .song-request-sub {
+            font-size: 0.86rem !important;
+            color: var(--ink-muted) !important;
+            margin-bottom: 16px;
+        }
+
+        .song-rows-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            counter-reset: song-track;
+        }
+
+        .song-input-row {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            counter-increment: song-track;
+            animation: songRowIn 0.22s ease;
+        }
+
+        @keyframes songRowIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .song-input-wrap {
+            position: relative;
+            flex: 1;
+        }
+
+        .song-input-wrap::before {
+            content: counter(song-track, decimal-leading-zero);
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .song-input-wrap:focus-within::before {
+            color: var(--terracotta);
+        }
+
+        .song-input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            font-family: var(--font-sans);
+            font-size: 0.94rem;
+            color: var(--ink-primary);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .song-input:focus {
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px var(--terracotta-soft);
+        }
+
+        .song-remove-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            color: var(--ink-muted);
+            border-radius: var(--radius-md);
+            width: 44px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .song-remove-btn:hover {
+            border-color: #C94A4A;
+            color: #C94A4A;
+        }
+
+        .song-actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .song-submit-btn {
+            padding: 11px 22px;
+            background: var(--pine-deep);
+            color: #F7F4EE;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .song-submit-btn:hover:not(:disabled) {
+            background: var(--terracotta);
+            transform: translateY(-1px);
+        }
+
+        .song-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .song-error {
+            display: none;
+            margin-top: 10px;
+            font-size: 0.84rem;
+            color: #B83A3A;
+        }
+
+        .song-feedback {
+            display: none;
+            padding: 18px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            animation: panelFade 0.3s ease;
+        }
+
+        .song-feedback-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .song-feedback-msg {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--ink-primary);
+            font-weight: 500;
+        }
+
+        .song-feedback-check {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--terracotta-soft);
+            color: var(--terracotta);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .song-more-btn {
+            background: none;
+            border: none;
+            color: var(--terracotta);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 0;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
         /* Interactive Seoul & Travel Dossier (Tabs) */
         .dossier-header {
             text-align: center;
@@ -1573,6 +1766,16 @@
             .segmented-group {
                 grid-template-columns: 1fr;
             }
+
+            .song-actions-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .song-submit-btn {
+                width: 100%;
+                padding: 13px 20px;
+            }
         }
     </style>
 </head>
@@ -1773,6 +1976,44 @@
                         <span class="eyebrow">Evening Celebration</span>
                         <h3>The Afterparty</h3>
                         <p>For those guests who wish to join, the celebration continues in the evening. We will be hosting an afterparty starting around <strong>6:00 PM</strong> in central Seoul in a nice venue! The party will continue deep into the night!</p>
+
+                        <div class="song-request-box">
+                            <span class="song-request-title">Request a Song</span>
+                            <p class="song-request-sub">Drop a track or two that will get you on the dance floor.</p>
+
+                            <form id="song-request-form" action="https://formspree.io/f/xqpeelwa" method="POST" novalidate>
+                                <div id="song-rows-container" class="song-rows-list">
+                                    <div class="song-input-row">
+                                        <div class="song-input-wrap">
+                                            <input type="text" class="song-input" placeholder="Artist — Song title" aria-label="Song request 1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="song-actions-row">
+                                    <button type="button" id="add-song-btn" class="add-guest-btn">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        Add another song
+                                    </button>
+                                    <button type="submit" class="song-submit-btn">Send Requests</button>
+                                </div>
+
+                                <div id="song-error" class="song-error" role="alert"></div>
+                            </form>
+
+                            <div id="song-feedback" class="song-feedback" aria-live="polite">
+                                <div class="song-feedback-row">
+                                    <span class="song-feedback-msg">
+                                        <span class="song-feedback-check">✓</span>
+                                        <span id="song-feedback-text">Songs sent — see you on the dance floor!</span>
+                                    </span>
+                                    <button type="button" id="song-more-btn" class="song-more-btn">Add more</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2511,6 +2752,105 @@
             if (e.target === lightboxModal || e.target.classList.contains('lightbox-content')) {
                 lightboxModal.close();
                 document.body.style.overflow = '';
+            }
+        });
+
+        // 10. Afterparty Song Requests Form Logic
+        const songForm = document.getElementById('song-request-form');
+        const songRowsContainer = document.getElementById('song-rows-container');
+        const addSongBtn = document.getElementById('add-song-btn');
+        const songSubmitBtn = songForm.querySelector('.song-submit-btn');
+        const songError = document.getElementById('song-error');
+        const songFeedback = document.getElementById('song-feedback');
+        const songFeedbackText = document.getElementById('song-feedback-text');
+        const songMoreBtn = document.getElementById('song-more-btn');
+
+        function addSongRow() {
+            const count = songRowsContainer.querySelectorAll('.song-input-row').length + 1;
+            const row = document.createElement('div');
+            row.className = 'song-input-row';
+
+            const wrap = document.createElement('div');
+            wrap.className = 'song-input-wrap';
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'song-input';
+            input.placeholder = 'Another track...';
+            input.setAttribute('aria-label', `Song request ${count}`);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'song-remove-btn';
+            removeBtn.innerHTML = '✕';
+            removeBtn.setAttribute('aria-label', 'Remove song');
+            removeBtn.addEventListener('click', () => row.remove());
+
+            wrap.appendChild(input);
+            row.appendChild(wrap);
+            row.appendChild(removeBtn);
+            songRowsContainer.appendChild(row);
+            input.focus();
+        }
+
+        addSongBtn.addEventListener('click', addSongRow);
+
+        songMoreBtn.addEventListener('click', () => {
+            songFeedback.style.display = 'none';
+            songForm.style.display = 'block';
+            songRowsContainer.querySelector('.song-input').focus();
+        });
+
+        songForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            songError.style.display = 'none';
+
+            const inputs = Array.from(songRowsContainer.querySelectorAll('.song-input'));
+            const songs = inputs.map(i => i.value.trim()).filter(Boolean);
+
+            if (songs.length === 0) {
+                songError.textContent = 'Please enter at least one song first.';
+                songError.style.display = 'block';
+                inputs[0].focus();
+                return;
+            }
+
+            const originalText = songSubmitBtn.textContent;
+            songSubmitBtn.textContent = 'Sending...';
+            songSubmitBtn.disabled = true;
+
+            const payload = new FormData();
+            payload.append('_subject', 'Afterparty Song Request');
+            payload.append('Form_Type', 'Afterparty Song Request');
+            payload.append('Songs', songs.map((s, i) => `${i + 1}. ${s}`).join('\n'));
+
+            try {
+                const response = await fetch(songForm.action, {
+                    method: songForm.method,
+                    body: payload,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    songRowsContainer.querySelectorAll('.song-input-row:not(:first-child)').forEach(r => r.remove());
+                    songRowsContainer.querySelector('.song-input').value = '';
+
+                    songFeedbackText.textContent = songs.length === 1
+                        ? 'Song sent — see you on the dance floor!'
+                        : `${songs.length} songs sent — see you on the dance floor!`;
+
+                    songForm.style.display = 'none';
+                    songFeedback.style.display = 'block';
+                } else {
+                    songError.textContent = 'Could not send right now. Please try again.';
+                    songError.style.display = 'block';
+                }
+            } catch (error) {
+                songError.textContent = 'Network error. Please try again.';
+                songError.style.display = 'block';
+            } finally {
+                songSubmitBtn.textContent = originalText;
+                songSubmitBtn.disabled = false;
             }
         });
     </script>
