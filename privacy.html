@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy</title>
+  <title>Privacy Policy — AnJu</title>
 
   <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="apple-touch-icon" href="images/logo.png">
@@ -20,68 +20,94 @@
   </header>
 
   <section class="section legal-page">
-  <div class="legal-header">
-    <h1>Privacy Policy</h1>
-    <p class="last-updated">
-      This page describes how AnJu handles user data and privacy.<br>
-      <strong>Effective Date:</strong> March 8, 2026
-    </p>
-  </div>
-
-  <div class="legal-content">
-    
-    <div class="policy-clause">
-      <h2>1. Introduction</h2>
-      <p>AnJu ("we," "our," or "us"), founded by Juuso Anttila, is committed to protecting your privacy. This Privacy Policy explains our practices regarding the collection, use, and disclosure of information when you play our mobile games or visit our website.</p>
-      <p class="highlight-text"><strong>Our core philosophy is simple: We do not collect, store, or share your personal data.</strong></p>
-    </div>
-        
-    <div class="policy-clause">
-      <h2>2. Data Collection and Usage</h2>
-      <p>When you play Planetary Sling, we want you to focus on the game, not on what data is being tracked.</p>
-      <ul>
-        <li><strong>Game Progress:</strong> All of your save data, level progression, and settings are stored locally on your device. We do not have access to this data, nor is it transmitted to any external servers owned by AnJu.</li>
-        <li><strong>Personal Information:</strong> We do not ask for, collect, or store personal information such as your name, email address, location, or device identifiers.</li>
-      </ul>
-    </div>
-
-    <div class="policy-clause">
-      <h2>3. Third-Party Services (Apple Game Center)</h2>
-      <p>To provide features like achievements and cloud syncing, Planetary Sling integrates with Apple’s native Game Center services.</p>
-      <ul>
-        <li>When you log into Game Center, your gameplay achievements are securely synced with Apple's servers.</li>
-        <li>AnJu does not have access to your Apple ID, password, or any personal account information associated with your Game Center profile.</li>
-        <li>Data handled by Game Center is governed by Apple’s own privacy policy, which you can review at: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">apple.com/legal/privacy</a>.</li>
-      </ul>
-    </div>
-
-    <div class="policy-clause">
-      <h2>4. Analytics and Tracking</h2>
-      <p>We respect your digital footprint. Planetary Sling does not contain any third-party tracking software, analytics frameworks, or targeted advertising SDKs.</p>
-    </div>
-
-    <div class="policy-clause">
-      <h2>5. Children's Privacy</h2>
-      <p>Because our game does not collect any personal data, it is completely safe for players of all ages. We comply with international children's privacy standards, including the Children’s Online Privacy Protection Act (COPPA), as we do not knowingly collect personal information from children under the age of 13 (or any other age).</p>
-    </div>
-
-    <div class="policy-clause">
-      <h2>6. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy occasionally, especially if we introduce new features to the game. If we make significant changes, we will update the "Effective Date" at the top of this page.</p>
-    </div>
-
-    <div class="policy-clause">
-      <h2>7. Contact Us</h2>
-      <p>If you have any questions, concerns, or feedback regarding this Privacy Policy, please reach out to us at:<br>
-        <strong>Email:</strong> <a href="mailto:juusojanttila@gmail.com">juusojanttila@gmail.com</a>
+    <div class="legal-header">
+      <h1>Privacy Policy</h1>
+      <p class="last-updated">
+        This page describes how AnJu handles user data and privacy across its apps, games, and website.<br>
+        <strong>Effective Date:</strong> December 23, 2026
       </p>
     </div>
 
-  </div>
-</section>
+    <div class="legal-content">
+
+      <div class="policy-clause">
+        <h2>1. Introduction</h2>
+        <p>AnJu ("we," "our," or "us"), founded by Juuso Anttila, is committed to protecting your privacy. This Privacy Policy explains how information is handled when you use AnJu mobile apps, play our games, or visit anju.pro.</p>
+        <p class="highlight-text"><strong>Our core philosophy is simple: We do not require accounts, sell data, show ads, or run tracking analytics.</strong></p>
+      </div>
+
+      <div class="policy-clause">
+        <h2>2. Local Data Storage</h2>
+        <p>By default, AnJu apps and games keep your information on your own device—such as game progress, preferences, calendar events, notes, member names, and imported files (including .ics calendars).</p>
+        <ul>
+          <li>We do not ask you to create an account or provide your name, email address, phone number, or location to use our apps.</li>
+          <li>When you contact us directly by email for support, we receive your email address and message and use them solely to reply to your request.</li>
+        </ul>
+      </div>
+
+      <div class="policy-clause">
+        <h2>3. Optional Encrypted Cloud Sync</h2>
+        <p>Certain AnJu apps offer optional real-time syncing between devices using a user-held sync code rather than a traditional account. Cloud sync stays inactive until you choose to turn it on or join a shared code.</p>
+        <ul>
+          <li><strong>End-to-End Encrypted Content:</strong> User content—such as event titles, notes, dates, times, and member names—is encrypted on your device using Apple's native CryptoKit (AES-256-GCM) before leaving your phone. AnJu does not hold your sync code or encryption key and cannot read your encrypted content.</li>
+          <li><strong>Minimal Sync Metadata:</strong> To keep devices synchronized without accounts, our cloud database stores a one-way hashed identifier derived from your sync code, record types and opaque record IDs, update and deletion timestamps, encrypted payload sizes, and a randomly generated device ID (used only for managing device permissions within a shared group, not linked to your identity or Apple ID).</li>
+        </ul>
+      </div>
+
+      <div class="policy-clause">
+        <h2>4. Third-Party Services</h2>
+        <p>Depending on the specific AnJu app or game you use, limited platform or cloud infrastructure may be involved:</p>
+        <ul>
+          <li><strong>Google Firebase (Cloud Firestore):</strong> Used solely to store and relay end-to-end encrypted records and minimal sync metadata for apps with optional cloud syncing. See Google's privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</li>
+          <li><strong>Apple Services (e.g., Game Center):</strong> Games that offer achievements or native syncing may integrate with Apple's Game Center. AnJu has no access to your Apple ID, password, or account profile. Data handled by Apple is governed by Apple's privacy policy at <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">apple.com/legal/privacy</a>.</li>
+        </ul>
+      </div>
+
+      <div class="policy-clause">
+        <h2>5. Analytics, Advertising, and Tracking</h2>
+        <p>AnJu apps and games do not include third-party tracking software, behavioral analytics SDKs, data-broker integrations, or targeted advertising SDKs. We do not sell, rent, or share personal information for advertising purposes.</p>
+      </div>
+
+      <div class="policy-clause">
+        <h2>6. Data Retention and Deletion</h2>
+        <ul>
+          <li><strong>On your device:</strong> You can delete all locally stored data at any time by removing the app from your device.</li>
+          <li><strong>Synced items:</strong> Deleting an item inside a synced app removes it from active view and replaces its stored record with an encrypted deletion marker so other connected devices stay up to date. Please avoid emailing secret sync codes if you contact us—we cannot link encrypted cloud data to individual users.</li>
+          <li><strong>Support emails:</strong> You may ask us to delete past support correspondence by emailing the address below.</li>
+        </ul>
+      </div>
+
+      <div class="policy-clause">
+        <h2>7. Your Privacy Rights</h2>
+        <p>Depending on where you live (including under laws such as the GDPR and CCPA), you may have rights to access, correct, or delete personal information held about you. Because AnJu apps do not collect accounts or personal profiles, most data stays strictly on your device or end-to-end encrypted under your own code. For any privacy inquiry, reach out by email.</p>
+      </div>
+
+      <div class="policy-clause">
+        <h2>8. Children's Privacy</h2>
+        <p>We do not knowingly collect personal information from children under the age of 13 (or the minimum age in your jurisdiction), and our apps are designed to comply with the Children's Online Privacy Protection Act (COPPA) and similar international standards.</p>
+      </div>
+
+      <div class="policy-clause">
+        <h2>9. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy as we release new apps or features. When we make meaningful changes, we will update the "Effective Date" at the top of this page.</p>
+      </div>
+
+      <div class="policy-clause">
+        <h2>10. Contact Us</h2>
+        <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact:<br>
+          <strong>Email:</strong> <a href="mailto:juusojanttila@gmail.com">juusojanttila@gmail.com</a>
+        </p>
+      </div>
+
+    </div>
+  </section>
 
   <footer class="footer">
     <a href="index.html">Home</a>
+    <span class="footer-divider">•</span>
+    <a href="support.html">Support</a>
+    <span class="footer-divider">•</span>
+    <a href="mailto:juusojanttila@gmail.com">Contact</a>
   </footer>
 
 </main>
