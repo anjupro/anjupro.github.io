@@ -3,27 +3,33 @@
   --surface: #242427;
   --text: #f5f5f7;
   --muted: #a1a1aa;
+  --body-text: #d4d4d8;
   --line: #34343a;
+  --line-hover: #52525b;
+  --divider: #666;
   --max-width: 860px;
   --radius: 18px;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  /* Upgraded to the native premium system font stack */
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
@@ -35,223 +41,438 @@ img {
 a {
   color: var(--text);
   text-decoration: none;
-  transition: opacity 0.2s ease; /* Added smooth fade */
+  transition: opacity 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 a:hover {
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
-.site {
-  width: min(var(--max-width), calc(100% - 32px));
-  margin: 0 auto;
+a:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
+
+strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+/* --- Layout Shell --- */
+
+.site {
+  width: min(var(--max-width), calc(100% - clamp(32px, 6vw, 64px)));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Hero Header (shared across all 3 pages) --- */
 
 .hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 40px 0 20px;
+  gap: 16px;
+  padding: clamp(36px, 6vw, 60px) 0 clamp(28px, 4vw, 36px);
+}
+
+.logo-link {
+  display: inline-block;
+  border-radius: 12px;
+}
+
+.logo-link:hover {
+  opacity: 0.86;
 }
 
 .logo {
-  width: 180px;
+  width: clamp(128px, 19vw, 172px);
   height: auto;
-  margin-bottom: 24px;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.section h1 {
-  text-align: center;
-  margin-bottom: 16px;
 }
 
 .tagline {
-  margin: 14px auto 0;
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.5;
   color: var(--muted);
-  max-width: 560px;
-  text-align: center;
+  max-width: 52ch;
+  text-wrap: balance;
 }
 
+/* --- Sections & Intro --- */
+
 .section {
-  padding: 24px 0 56px;
+  padding: clamp(28px, 4.5vw, 44px) 0;
 }
 
 .intro {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: 40px 0; /* This forces exactly 40px of space above AND below the text */
+  padding: clamp(28px, 4.5vw, 40px) 0;
 }
+
+.intro p {
+  margin: 0 auto;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.9vw, 1.075rem);
+  line-height: 1.65;
+  color: var(--body-text);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* --- Home: Projects --- */
 
 .projects {
-  padding-top: 40px; /* This ensures the space below the new line matches the rest of the site */
+  padding-top: clamp(32px, 5vw, 44px);
+  padding-bottom: clamp(44px, 7vw, 64px);
 }
 
-/* Updated typography spacing for long-form text (like Privacy Policy) */
-.section p {
-  margin: 0 0 16px;
-  font-size: 1.05rem;
-  color: #d4d4d8;
-  text-align: left; /* Ensures legal text is readable */
-}
-
-.section ul {
-  margin: 0 0 24px;
-  padding-left: 20px;
-  color: #d4d4d8;
-}
-
-.section li {
-  margin-bottom: 8px;
-}
-
-h2 {
-  margin: 0 0 24px; /* 0 top margin, 0 side margin, 24px bottom margin */
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+.projects h2 {
+  margin: 0 0 clamp(20px, 3vw, 28px);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
   text-align: center;
 }
 
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.5vw, 22px);
+}
+
 .project-card {
   display: flex;
-  gap: 24px;
   align-items: center;
+  gap: clamp(20px, 3vw, 28px);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px;
-  transition: transform 0.2s ease, border-color 0.2s ease; /* Added tactile interaction */
+  padding: clamp(18px, 2.8vw, 24px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .project-card:hover {
   transform: translateY(-2px);
-  border-color: #52525b;
+  border-color: var(--line-hover);
 }
 
 .project-image {
-  width: 260px;
-  height: 150px;
+  width: clamp(220px, 33vw, 276px);
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 11px;
   flex-shrink: 0;
+  border: 1px solid var(--line);
 }
 
 .project-text {
   flex: 1;
+  min-width: 0;
 }
 
 .project-text h3 {
   margin: 0 0 8px;
-  font-size: 1.25rem;
+  font-size: clamp(1.15rem, 2vw, 1.3rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text);
 }
 
 .project-text p {
   margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--muted);
-  font-size: 0.95rem;
+  text-wrap: pretty;
 }
 
-.footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  padding: 28px 0 56px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.footer a {
+.project-meta {
+  margin-top: 14px !important;
+  font-size: 0.92rem;
   color: var(--muted);
 }
 
-.footer-divider {
-  color: #666;
+.project-meta a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-hover);
+  text-underline-offset: 3px;
 }
 
-/* --- Ultra-Polished Mobile View --- */
-@media (max-width: 640px) {
-  .hero {
-    min-height: auto;
-    padding: 48px 16px 32px; /* Better breathing room on small screens */
-  }
-
-  .logo {
-    width: 140px; /* Slightly smaller so it doesn't dominate the phone screen */
-  }
-
-  /* Centers your section titles on mobile for a cleaner look */
-  h1, h2, .project-text h3 {
-    text-align: center; 
-  }
-
-  .section {
-    padding: 32px 16px; /* Adds safe area margins to the sides of the phone */
-  }
-
-  .project-card {
-    flex-direction: column;
-    text-align: center;
-    padding: 24px 16px; /* More balanced internal spacing */
-  }
-
-  .project-image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16/9; /* Ensures your screenshot doesn't stretch */
-  }
-
-  .project-text {
-    padding: 20px 0 0 0;
-  }
-
-  .app-store-badge {
-    margin: 20px auto 0; /* Perfectly centers the Apple badge on mobile */
-    display: block; 
-  }
-
-  .footer {
-    flex-direction: column; /* Stacks the footer links neatly */
-    gap: 16px;
-    padding: 32px 16px 48px;
-  }
-
-  .footer-divider {
-    display: none; /* Hides the little dot since the links are stacked now */
-  }
+.project-meta a:hover {
+  opacity: 1;
+  text-decoration-color: var(--text);
 }
 
-/* --- App Store Badge Styling --- */
+/* --- App Store Badge --- */
 
 .app-store-badge {
-  display: inline-block;
-  margin-top: 16px; 
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
-  
-  cursor: pointer; 
-  user-select: none; 
-  -webkit-user-drag: none; 
 }
 
 .app-store-badge img {
-  height: 40px; /* This is the industry-standard size for mobile/web badges */
+  height: 40px;
   width: auto;
 }
 
 .app-store-badge:hover {
-  transform: scale(1.04); /* Gives the button a satisfying 'pop' when hovered */
-  opacity: 1; /* Overrides your default a:hover opacity so the badge stays punchy */
+  transform: scale(1.03);
+  opacity: 1;
+}
+
+/* --- Subpages: Support & Privacy --- */
+
+.legal-page {
+  padding-top: 0;
+  padding-bottom: clamp(44px, 7vw, 64px);
+}
+
+.legal-header {
+  border-top: 1px solid var(--line);
+  padding: clamp(28px, 4.5vw, 40px) 0 clamp(28px, 4vw, 36px);
+  text-align: center;
+}
+
+.legal-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.last-updated {
+  margin: 12px auto 0;
+  max-width: 56ch;
+  font-size: clamp(0.95rem, 1.7vw, 1.02rem);
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.last-updated strong {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--body-text);
+}
+
+.legal-content {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.policy-clause {
+  padding: clamp(22px, 3.6vw, 32px) clamp(20px, 4vw, 36px);
+}
+
+.policy-clause + .policy-clause {
+  border-top: 1px solid var(--line);
+}
+
+.policy-clause h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.08rem, 2vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--text);
+  text-align: left;
+}
+
+.policy-clause p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: var(--body-text);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.policy-clause p + p,
+.policy-clause p + ul {
+  margin-top: 14px;
+}
+
+.policy-clause ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--body-text);
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+
+.policy-clause li {
+  padding-left: 4px;
+  overflow-wrap: break-word;
+}
+
+.policy-clause li + li {
+  margin-top: 12px;
+}
+
+.policy-clause li::marker {
+  color: var(--muted);
+}
+
+.policy-clause a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-hover);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.policy-clause a:hover {
+  opacity: 1;
+  text-decoration-color: var(--text);
+}
+
+.highlight-text {
+  padding: 12px 16px;
+  border-left: 2px solid var(--line-hover);
+  background: var(--bg);
+  border-radius: 0 10px 10px 0;
+  color: var(--text);
+}
+
+/* --- Footer --- */
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 28px 0 clamp(32px, 5vw, 48px);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.footer a {
+  color: var(--muted);
+  padding: 6px 2px;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.footer a:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+.footer-divider {
+  color: var(--divider);
+  user-select: none;
+}
+
+/* --- iPad / Compact Tablet --- */
+
+@media (max-width: 840px) {
+  .project-card {
+    gap: 20px;
+  }
+
+  .project-image {
+    width: clamp(200px, 34vw, 240px);
+  }
+}
+
+/* --- Mobile --- */
+
+@media (max-width: 640px) {
+  .project-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 18px 18px 22px;
+    gap: 18px;
+  }
+
+  .project-image {
+    width: 100%;
+  }
+
+  .project-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .project-text p {
+    max-width: 44ch;
+  }
+
+  .app-store-badge {
+    margin-top: 20px;
+  }
+
+  .policy-clause p,
+  .policy-clause ul {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .footer {
+    font-size: 0.9rem;
+    gap: 6px 12px;
+  }
+}
+
+/* --- Narrow Phones --- */
+
+@media (max-width: 360px) {
+  .footer {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .footer-divider {
+    display: none;
+  }
+}
+
+/* --- Reduced Motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
