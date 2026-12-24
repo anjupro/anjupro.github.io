@@ -18,48 +18,195 @@
         <img src="images/logo.png" alt="AnJu logo" class="logo">
       </a>
       <p class="tagline">Games, apps, and creative digital projects.</p>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+      </nav>
     </header>
 
-    <section class="section intro">
-      <p>AnJu is an independent studio founded by Juuso Anttila, building simple, thoughtful games and everyday apps.</p>
-    </section>
+    <div id="page-content">
+      <section class="section intro">
+        <p>AnJu is an independent studio founded by Juuso Anttila, building simple, thoughtful games and everyday apps.</p>
+      </section>
 
-    <section class="section projects">
-      <h2>Projects</h2>
+      <section class="section projects">
+        <h2>Projects</h2>
 
-      <div class="project-list">
-        <article class="project-card">
-          <img src="images/arkiproject.png" alt="Arki shared calendar preview" class="project-image">
+        <div class="project-list">
+          <article class="project-card">
+            <img src="images/arkiproject.png" alt="Arki shared calendar preview" class="project-image">
 
-          <div class="project-text">
-            <h3>Arki</h3>
-            <p>A calm shared calendar for couples, families, and small households. Each person gets their own column, shared plans stretch across automatically, and event details are encrypted on your device before syncing—no accounts, no ads.</p>
-            <p class="project-meta"><em>Coming soon to the App Store</em> · <a href="support.html">Support</a></p>
-          </div>
-        </article>
+            <div class="project-text">
+              <h3>Arki</h3>
+              <p>A calm shared calendar for couples, families, and small households. Each person gets their own column, shared plans stretch across automatically, and event details are encrypted on your device before syncing—no accounts, no ads.</p>
+              <p class="project-meta"><em>Coming soon to the App Store</em> · <a href="support.html">Support</a></p>
+            </div>
+          </article>
 
-        <article class="project-card">
-          <img src="images/psproject.png" alt="Planetary Sling gameplay" class="project-image">
+          <article class="project-card">
+            <img src="images/psproject.png" alt="Planetary Sling gameplay" class="project-image">
 
-          <div class="project-text">
-            <h3>Planetary Sling</h3>
-            <p>Master orbital mechanics to guide your stranded escape pod home. Use gravity, time your thrusters, and stick the perfect docking in this satisfying physics puzzler.</p>
+            <div class="project-text">
+              <h3>Planetary Sling</h3>
+              <p>Master orbital mechanics to guide your stranded escape pod home. Use gravity, time your thrusters, and stick the perfect docking in this satisfying physics puzzler.</p>
 
-            <a href="https://apps.apple.com/us/app/planetary-sling/id6760001806" target="_blank" rel="noopener noreferrer" class="app-store-badge">
-              <img src="images/app-store-badge.svg" alt="Download on the App Store">
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
+              <a href="https://apps.apple.com/us/app/planetary-sling/id6760001806" target="_blank" rel="noopener noreferrer" class="app-store-badge">
+                <img src="images/app-store-badge.svg" alt="Download on the App Store">
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <footer class="footer">
-      <a href="privacy.html">Privacy Policy</a>
-      <span class="footer-divider" aria-hidden="true">•</span>
-      <a href="support.html">Support</a>
-      <span class="footer-divider" aria-hidden="true">•</span>
-      <a href="mailto:juusojanttila@gmail.com">Contact</a>
-    </footer>
+      <footer class="footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="footer-divider" aria-hidden="true">•</span>
+        <a href="support.html">Support</a>
+        <span class="footer-divider" aria-hidden="true">•</span>
+        <a href="mailto:juusojanttila@gmail.com">Contact</a>
+      </footer>
+    </div>
   </main>
+
+  <script>
+    (() => {
+      if (location.protocol === 'file:') return;
+
+      const cache = new Map();
+      const pages = new Set(['index.html', 'privacy.html', 'support.html']);
+      const navLinks = document.querySelectorAll('.site-nav a');
+      let currentKey = getKey(location.href);
+      let activeController = null;
+
+      function getKey(href) {
+        const url = new URL(href, location.href);
+        const file = url.pathname.split('/').pop();
+        return file === '' ? 'index.html' : file;
+      }
+
+      function setActive(key) {
+        navLinks.forEach((link) => {
+          if (getKey(link.href) === key) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function readPage(doc) {
+        const content = doc.getElementById('page-content');
+        const desc = doc.querySelector('meta[name="description"]');
+        return content
+          ? {
+              title: doc.title,
+              description: desc ? desc.getAttribute('content') : '',
+              html: content.innerHTML,
+            }
+          : null;
+      }
+
+      function applyPage(data, key, shouldScroll) {
+        const container = document.getElementById('page-content');
+        container.innerHTML = data.html;
+        container.classList.remove('is-loading', 'page-enter');
+        void container.offsetWidth;
+        container.classList.add('page-enter');
+
+        document.title = data.title;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && data.description) {
+          metaDesc.setAttribute('content', data.description);
+        }
+
+        setActive(key);
+        currentKey = key;
+
+        if (shouldScroll) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      const initialData = readPage(document);
+      if (initialData) cache.set(currentKey, initialData);
+
+      async function navigate(href, push = true, scrollTop = false) {
+        const url = new URL(href, location.href);
+        const key = getKey(url.href);
+        if (!pages.has(key) || (key === currentKey && !activeController)) return;
+
+        if (activeController) {
+          activeController.abort();
+          activeController = null;
+        }
+
+        if (cache.has(key)) {
+          applyPage(cache.get(key), key, scrollTop);
+          if (push && getKey(location.href) !== key) {
+            history.pushState(null, '', url.href);
+          }
+          return;
+        }
+
+        const container = document.getElementById('page-content');
+        container.classList.add('is-loading');
+        setActive(key);
+
+        const controller = new AbortController();
+        activeController = controller;
+
+        try {
+          const res = await fetch(url.href, { signal: controller.signal });
+          if (!res.ok) throw new Error('Network error');
+          const text = await res.text();
+          if (activeController !== controller) return;
+
+          const doc = new DOMParser().parseFromString(text, 'text/html');
+          const data = readPage(doc);
+          if (!data) throw new Error('Missing content');
+
+          cache.set(key, data);
+          applyPage(data, key, scrollTop);
+          if (push && getKey(location.href) !== key) {
+            history.pushState(null, '', url.href);
+          }
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+          location.href = url.href;
+        } finally {
+          if (activeController === controller) activeController = null;
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target.closest('a[href]');
+        if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin || (url.protocol !== 'http:' && url.protocol !== 'https:')) return;
+
+        const key = getKey(url.href);
+        if (!pages.has(key)) return;
+
+        e.preventDefault();
+        const fromContent = Boolean(link.closest('#page-content'));
+        const shouldScroll = fromContent && window.scrollY > 0;
+        if (key !== currentKey || activeController) {
+          navigate(url.href, true, shouldScroll);
+        } else if (shouldScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      window.addEventListener('popstate', () => {
+        const key = getKey(location.href);
+        if (pages.has(key) && (key !== currentKey || activeController)) {
+          navigate(location.href, false, false);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
