@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -80,7 +81,7 @@ code {
   flex-direction: column;
 }
 
-/* --- Hero Header (shared across all 3 pages) --- */
+/* --- Hero Header & Menu Panel (shared across all 3 pages) --- */
 
 .hero {
   display: flex;
@@ -88,7 +89,8 @@ code {
   align-items: center;
   text-align: center;
   gap: 16px;
-  padding: clamp(36px, 6vw, 60px) 0 clamp(28px, 4vw, 36px);
+  padding: clamp(36px, 6vw, 60px) 0 clamp(28px, 4vw, 34px);
+  border-bottom: 1px solid var(--line);
 }
 
 .logo-link {
@@ -114,6 +116,76 @@ code {
   text-wrap: balance;
 }
 
+.site-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+.site-nav a:focus-visible {
+  border-radius: 999px;
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--line);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-hover);
+}
+
+/* --- Dynamic Content Area --- */
+
+#page-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  transition: opacity 0.15s ease;
+}
+
+#page-content.is-loading {
+  opacity: 0.45;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 0.22s ease;
+}
+
 /* --- Sections & Intro --- */
 
 .section {
@@ -121,7 +193,6 @@ code {
 }
 
 .intro {
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: clamp(28px, 4.5vw, 40px) 0;
 }
@@ -254,7 +325,6 @@ code {
 }
 
 .legal-header {
-  border-top: 1px solid var(--line);
   padding: clamp(28px, 4.5vw, 40px) 0 clamp(28px, 4vw, 36px);
   text-align: center;
 }
@@ -450,9 +520,28 @@ code {
   }
 }
 
+/* --- Compact Phones --- */
+
+@media (max-width: 480px) {
+  .site-nav {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .site-nav a {
+    padding: 7px 12px;
+    font-size: 0.84rem;
+  }
+}
+
 /* --- Narrow Phones --- */
 
-@media (max-width: 360px) {
+@media (max-width: 340px) {
+  .site-nav {
+    flex-wrap: wrap;
+    border-radius: var(--radius);
+  }
+
   .footer {
     flex-direction: column;
     gap: 2px;
@@ -473,6 +562,7 @@ code {
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
